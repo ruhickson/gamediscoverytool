@@ -436,8 +436,9 @@
               <tr v-for="game in games" :key="game.appId">
                 <td>
                   <a 
-                    :href="`https://store.steampowered.com/app/${game.appId}`" 
+                    :href="getSteamStoreUrl(game.appId, { surface: 'finder' })" 
                     target="_blank" 
+                    rel="noopener noreferrer"
                     class="game-link"
                   >
                     {{ game.name }}
@@ -496,6 +497,7 @@ import cubeService from '../services/cubeService'
 import { track } from '../services/analytics'
 // Steam price hidden
 import { getItadUrl } from '../services/itadService'
+import { getSteamStoreUrl } from '../services/outboundLinks'
 import axios from 'axios'
 
 export default {
@@ -929,7 +931,7 @@ export default {
               // Step 2: Get prices using game ID with user's country
               const pricesResponse = await axios.post(
                 '/.netlify/functions/itad-prices',
-                { id: gameId, country: userCountry.toLowerCase() },
+                { id: gameId, appId: game.appId, surface: 'finder', country: userCountry.toLowerCase() },
                 { timeout: 15000, headers: { 'Content-Type': 'application/json' } }
               )
               
@@ -1392,6 +1394,7 @@ export default {
       formatDate,
       formatNumber,
       getItadUrl,
+      getSteamStoreUrl,
       getScoreClass,
       filterTags,
       filterExcludeTags,

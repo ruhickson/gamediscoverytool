@@ -8,27 +8,25 @@ import {
   samePeriodLastYear,
   rangeWithinOneYear
 } from '../utils/timeMachine.js'
+import { getAuthHeaders } from './entitlements.js'
 
-// Cube.js API configuration
-const CUBEJS_API_URL = import.meta.env.VITE_CUBEJS_API_URL || ''
-const CUBEJS_AUTH_TOKEN = import.meta.env.VITE_CUBEJS_AUTH_TOKEN || ''
+// Cube.js server-side proxy configuration.
+// Credentials live strictly server-side in netlify/functions/cube-proxy.js
+// (CUBEJS_API_URL & CUBEJS_AUTH_TOKEN) so tokens are never shipped to the browser.
+const CUBE_PROXY_ENDPOINT = import.meta.env.VITE_CUBE_PROXY_URL || '/.netlify/functions/cube-proxy'
 
 // Create axios instance with default configuration
 const cubeApi = axios.create({
-  baseURL: CUBEJS_API_URL,
   timeout: 30000,
   headers: {
-    'Authorization': CUBEJS_AUTH_TOKEN,
     'Content-Type': 'application/json'
   }
 })
 
 // Longer timeout for analytics fan-out queries
 const cubeAnalyticsApi = axios.create({
-  baseURL: CUBEJS_API_URL,
   timeout: 90000,
   headers: {
-    'Authorization': CUBEJS_AUTH_TOKEN,
     'Content-Type': 'application/json'
   }
 })
@@ -315,7 +313,15 @@ async function queryCube(query, maxRetries = 3, baseDelay = 1, { analytics = fal
       throw err
     }
     try {
-      const response = await client.post('/load', { query }, signal ? { signal } : undefined)
+      const requestConfig = {
+        headers: getAuthHeaders(),
+        ...(signal ? { signal } : {})
+      }
+      const response = await client.post(
+        CUBE_PROXY_ENDPOINT,
+        { query, analytics: Boolean(analytics) },
+        requestConfig
+      )
 
       if (response.data.error) {
         const errorMsg = response.data.error

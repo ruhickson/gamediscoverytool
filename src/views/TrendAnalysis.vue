@@ -224,7 +224,7 @@
                       </div>
                       <div class="drilldown-links">
                         <a
-                          :href="`https://store.steampowered.com/app/${game.appId}`"
+                          :href="getSteamStoreUrl(game.appId, { surface: 'trend_analysis' })"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="game-link"
@@ -312,7 +312,7 @@
                       </div>
                       <div class="drilldown-links">
                         <a
-                          :href="`https://store.steampowered.com/app/${game.appId}`"
+                          :href="getSteamStoreUrl(game.appId, { surface: 'trend_analysis' })"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="game-link"
@@ -437,7 +437,7 @@
                       </div>
                       <div class="drilldown-links">
                         <a
-                          :href="`https://store.steampowered.com/app/${game.appId}`"
+                          :href="getSteamStoreUrl(game.appId, { surface: 'trend_analysis' })"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="game-link"
@@ -547,7 +547,7 @@
                       </div>
                       <div class="drilldown-links">
                         <a
-                          :href="`https://store.steampowered.com/app/${game.appId}`"
+                          :href="getSteamStoreUrl(game.appId, { surface: 'trend_analysis' })"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="game-link"
@@ -765,6 +765,7 @@ import {
 } from 'chart.js'
 import cubeService from '../services/cubeService'
 import { getItadUrl } from '../services/itadService'
+import { getSteamStoreUrl } from '../services/outboundLinks'
 import { getTimeMachineOptions, toYmd, rangeWithinOneYear } from '../utils/timeMachine'
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip, Legend)
@@ -1476,6 +1477,7 @@ export default {
       formatDelta,
       formatPercentChange,
       getItadUrl,
+      getSteamStoreUrl,
       loadTrends,
       setRangeMode,
       setCompare,

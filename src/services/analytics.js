@@ -139,6 +139,16 @@ function clickText(el) {
   return el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || ''
 }
 
+const STOREFRONT_DOMAINS = [
+  { shop: 'humble', domain: 'humblebundle.com', partnerParams: ['partner'] },
+  { shop: 'gog', domain: 'gog.com', partnerParams: ['pp'] },
+  { shop: 'fanatical', domain: 'fanatical.com', partnerParams: ['aff_track', 'ref'] },
+  { shop: 'greenmangaming', domain: 'greenmangaming.com', partnerParams: ['affsrc', 'irclickid'] },
+  { shop: 'gamesplanet', domain: 'gamesplanet.com', partnerParams: ['ref'] },
+  { shop: 'epic', domain: 'epicgames.com', partnerParams: ['epic_creator_id'] },
+  { shop: 'itch', domain: 'itch.io', partnerParams: [] }
+]
+
 export function linkDetails(href, origin = '') {
   if (!href) return {}
   let url
@@ -152,6 +162,10 @@ export function linkDetails(href, origin = '') {
     const appMatch = url.pathname.match(/\/app\/(\d+)/)
     const details = { destination: 'steam' }
     if (appMatch) details.appId = Number(appMatch[1])
+    const utmSource = url.searchParams.get('utm_source')
+    const utmCampaign = url.searchParams.get('utm_campaign')
+    if (utmSource) details.utmSource = utmSource
+    if (utmCampaign) details.utmCampaign = utmCampaign
     return details
   }
   if (host === 'isthereanydeal.com' || host.endsWith('.isthereanydeal.com')) {
@@ -159,6 +173,28 @@ export function linkDetails(href, origin = '') {
     const details = { destination: 'itad' }
     if (slugMatch) details.gameSlug = decodeURIComponent(slugMatch[1])
     return details
+  }
+  if (url.pathname === '/.netlify/functions/deal-redirect') {
+    const details = {
+      destination: 'affiliate',
+      affiliated: true
+    }
+    const shop = url.searchParams.get('shop')
+    const appId = Number(url.searchParams.get('appId'))
+    if (shop) details.shop = shop
+    if (Number.isFinite(appId) && appId > 0) details.appId = appId
+    return details
+  }
+  const storefront = STOREFRONT_DOMAINS.find(
+    (entry) => host === entry.domain || host.endsWith(`.${entry.domain}`)
+  )
+  if (storefront) {
+    const affiliated = storefront.partnerParams.some((param) => Boolean(url.searchParams.get(param)))
+    return {
+      destination: 'storefront',
+      shop: storefront.shop,
+      affiliated
+    }
   }
   const base = origin || (typeof location !== 'undefined' ? location.origin : '')
   if (base && url.origin === base && (url.pathname === '/blog' || url.pathname.startsWith('/blog/'))) {
@@ -184,7 +220,8 @@ function onClick(event) {
   const href = el.tagName === 'A' ? el.getAttribute('href') || '' : ''
   const details = linkDetails(href)
   const text = clickText(el).replace(/\s+/g, ' ').trim().slice(0, 120)
-  const gameName = details.destination === 'steam' || details.destination === 'itad'
+  const isGameOutbound = ['steam', 'itad', 'affiliate', 'storefront'].includes(details.destination)
+  const gameName = isGameOutbound
     ? (nearbyGameName(el) || (details.destination === 'steam' && text && text !== 'Steam' ? text : ''))
     : ''
   track('click', {

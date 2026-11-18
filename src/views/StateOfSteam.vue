@@ -97,7 +97,7 @@
                       </div>
                       <div class="drilldown-links">
                         <a
-                          :href="`https://store.steampowered.com/app/${game.appId}`"
+                          :href="getSteamStoreUrl(game.appId, { surface: 'trends' })"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="game-link"
@@ -191,7 +191,7 @@
                       </div>
                       <div class="drilldown-links">
                         <a
-                          :href="`https://store.steampowered.com/app/${game.appId}`"
+                          :href="getSteamStoreUrl(game.appId, { surface: 'trends' })"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="game-link"
@@ -287,7 +287,7 @@
                       </div>
                       <div class="drilldown-links">
                         <a
-                          :href="`https://store.steampowered.com/app/${game.appId}`"
+                          :href="getSteamStoreUrl(game.appId, { surface: 'trends' })"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="game-link"
@@ -348,7 +348,7 @@
                       </div>
                       <div class="drilldown-links">
                         <a
-                          :href="`https://store.steampowered.com/app/${game.appId}`"
+                          :href="getSteamStoreUrl(game.appId, { surface: 'trends' })"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="game-link"
@@ -423,7 +423,7 @@
                         <td>
                           <a
                             class="game-link"
-                            :href="`https://store.steampowered.com/app/${game.appId}`"
+                            :href="getSteamStoreUrl(game.appId, { surface: 'trends' })"
                             target="_blank"
                             rel="noopener noreferrer"
                           >{{ game.name }}</a>
@@ -533,6 +533,7 @@ import {
 } from 'chart.js'
 import cubeService from '../services/cubeService'
 import { getItadUrl } from '../services/itadService'
+import { getSteamStoreUrl } from '../services/outboundLinks'
 import { getTimeMachineOptions } from '../utils/timeMachine'
 
 Chart.register(
@@ -1393,6 +1394,7 @@ export default {
       closeCategoryFilterSoon,
       selectCategory,
       getItadUrl,
+      getSteamStoreUrl,
       releasedMonthTotal,
       bigNumberCards,
       aiNumberCards,

@@ -34,7 +34,7 @@
     <div class="speech-bubble" v-if="showSpeech">
       <div class="speech-text">
         <span v-if="getCurrentGame()">
-          Check out "<a :href="`https://store.steampowered.com/app/${getCurrentGame()['Games.appId']}`" target="_blank" class="game-link">{{ getCurrentGame()['Games.name'] }}</a>" - it's trending!
+          Check out "<a :href="getSteamStoreUrl(getCurrentGame()['Games.appId'], { surface: 'mascot' })" target="_blank" rel="noopener noreferrer" class="game-link">{{ getCurrentGame()['Games.name'] }}</a>" - it's trending!
         </span>
         <span v-else>{{ currentMessage }}</span>
       </div>
@@ -45,6 +45,7 @@
 <script>
 import { ref, onMounted, onUnmounted } from 'vue'
 import cubeService from '../services/cubeService'
+import { getSteamStoreUrl } from '../services/outboundLinks'
 
 export default {
   name: 'ConradMascot',
@@ -138,7 +139,8 @@ export default {
       isAnimating,
       showSpeech,
       currentMessage,
-      getCurrentGame
+      getCurrentGame,
+      getSteamStoreUrl
     }
   }
 }

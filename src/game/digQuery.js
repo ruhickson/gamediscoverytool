@@ -1,6 +1,7 @@
 import { findDigMatches, ADULT_CONTENT_TAGS, resolveExcludedAppIds } from '../services/cubeService.js'
 import { getTopTagsByCount } from '../services/tagsSearchEngine.js'
 import { getItadUrl } from '../services/itadService.js'
+import { getSteamStoreUrl } from '../services/outboundLinks.js'
 import { constraintsOf, queryFromConstraints } from './digRules.js'
 
 export const TAG_ROUND_COUNT = 3
@@ -93,7 +94,7 @@ export function mapDigGames(rows) {
       totalReviews: Number.isFinite(total) ? Math.round(total) : Math.round(positive + negative),
       positive: Math.round(positive),
       negative: Math.round(negative),
-      url: Number.isFinite(appId) ? `https://store.steampowered.com/app/${appId}` : '',
+      url: Number.isFinite(appId) ? getSteamStoreUrl(appId, { surface: 'diiig' }) : '',
       itadUrl: getItadUrl(row['Games.name'] || '')
     }
   })

@@ -201,8 +201,9 @@
                     <tr v-for="game in similarGames" :key="game.appId">
                       <td>
                         <a
-                          :href="`https://store.steampowered.com/app/${game.appId}`"
+                          :href="getSteamStoreUrl(game.appId, { surface: 'recommender' })"
                           target="_blank"
+                          rel="noopener noreferrer"
                           class="game-link"
                         >
                           {{ game.name }}
@@ -310,6 +311,7 @@ import { useRoute, useRouter } from 'vue-router'
 import cubeService from '../services/cubeService'
 import { track } from '../services/analytics'
 import { getItadUrl } from '../services/itadService'
+import { getSteamStoreUrl } from '../services/outboundLinks'
 
 export default {
   name: 'Recommender',
@@ -682,6 +684,7 @@ export default {
       getScoreTextClass,
       getSimilarityScoreClass,
       getItadUrl,
+      getSteamStoreUrl,
       copyCurrentUrl,
       exportResults,
       sortBy,

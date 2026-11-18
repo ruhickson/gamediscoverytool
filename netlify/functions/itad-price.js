@@ -2,6 +2,7 @@
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
+const { selectBestDeal, decorateDealUrl } = require('./lib/affiliate')
 
 // Try to load .env file if running locally (Netlify Dev doesn't always load .env automatically)
 // Try multiple possible paths for .env file
@@ -257,36 +258,38 @@ async function handlerFunction(event, context) {
         const priceData = await getGamePrices(gameId, itadSecret, country)
         
         if (priceData && priceData.deals && Array.isArray(priceData.deals) && priceData.deals.length > 0) {
-          // Find the lowest current price
-          // ITAD API returns price.amount as a number (e.g., 44.95), not cents
-          const sortedPrices = [...priceData.deals].sort((a, b) => {
-            // Use amountInt (in cents) if available, otherwise use amount (in dollars)
-            const priceA = a.price?.amountInt || (a.price?.amount || 0) * 100
-            const priceB = b.price?.amountInt || (b.price?.amount || 0) * 100
-            return priceA - priceB
+          // Find the lowest current price (preferring configured affiliate partners only on exact price ties)
+          const lowestPrice = selectBestDeal(priceData.deals)
+          const shopName = lowestPrice.shop?.name || 'Unknown'
+          const decorated = decorateDealUrl({
+            url: lowestPrice.url,
+            shopName,
+            gameId,
+            surface: 'deal'
           })
-          const lowestPrice = sortedPrices[0]
-          
+
           // Extract price - amount is already in dollars (e.g., 44.95), amountInt is in cents (e.g., 4495)
           const priceAmount = lowestPrice.price?.amount || (lowestPrice.price?.amountInt || 0) / 100
           const priceAmountInt = lowestPrice.price?.amountInt || (lowestPrice.price?.amount || 0) * 100
-          
+
           console.log(`Price data for ${gameName}:`, {
             amount: priceAmount,
             amountInt: priceAmountInt,
             currency: lowestPrice.price?.currency,
-            shop: lowestPrice.shop?.name,
-            url: lowestPrice.url
+            shop: shopName,
+            url: decorated.url,
+            affiliated: decorated.affiliated
           })
-          
+
           results[gameName] = {
             id: gameId,
             price: {
               amount: priceAmount,
               amountInt: priceAmountInt,
               currency: lowestPrice.price?.currency || 'USD',
-              shop: lowestPrice.shop?.name || 'Unknown',
-              url: lowestPrice.url || `https://isthereanydeal.com/game/${gameId}/info/`
+              shop: shopName,
+              url: decorated.url,
+              affiliated: decorated.affiliated
             },
             url: `https://isthereanydeal.com/game/${gameId}/info/`
           }

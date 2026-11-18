@@ -16,6 +16,11 @@
           <li>How Long to Beat</li>
         </ul>
 
+        <h4>Transparency &amp; Store Links</h4>
+        <p>
+          Game discovery is completely free. Some outbound store links may include partner referral tags that help support hosting and ongoing research at no extra cost to you — deals are always ranked strictly by lowest price first.
+        </p>
+
         <h4>Contact</h4>
         <p>
           Inquiries: woof[at]hotbottledog.com

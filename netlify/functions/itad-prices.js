@@ -2,6 +2,7 @@
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
+const { selectBestDeal, decorateDealUrl } = require('./lib/affiliate')
 
 // Load .env file if needed
 if (process.env.NETLIFY_DEV || !process.env.ITAD_SECRET) {
@@ -41,6 +42,8 @@ exports.handler = async function(event, context) {
     console.log('Event body:', event.body)
     const body = JSON.parse(event.body || '{}')
     const gameId = body.id
+    const appId = body.appId || null
+    const surface = body.surface || 'finder'
     const country = body.country || 'us'
     console.log('Game ID:', gameId)
     
@@ -90,17 +93,20 @@ exports.handler = async function(event, context) {
       : null
     
     if (priceData && priceData.deals && Array.isArray(priceData.deals) && priceData.deals.length > 0) {
-      // Find the lowest current price
-      const sortedPrices = [...priceData.deals].sort((a, b) => {
-        const priceA = a.price?.amountInt || (a.price?.amount || 0) * 100
-        const priceB = b.price?.amountInt || (b.price?.amount || 0) * 100
-        return priceA - priceB
+      // Find the lowest current price (preferring configured affiliate partners only on exact price ties)
+      const lowestPrice = selectBestDeal(priceData.deals)
+      const shopName = lowestPrice.shop?.name || 'Unknown'
+      const decorated = decorateDealUrl({
+        url: lowestPrice.url,
+        shopName,
+        gameId,
+        appId,
+        surface
       })
-      const lowestPrice = sortedPrices[0]
-      
+
       // Extract price - amount is already in dollars (e.g., 44.95), amountInt is in cents (e.g., 4495)
       const priceAmount = lowestPrice.price?.amount || (lowestPrice.price?.amountInt || 0) / 100
-      
+
       return {
         statusCode: 200,
         headers: { 'Content-Type': 'application/json' },
@@ -109,8 +115,9 @@ exports.handler = async function(event, context) {
             amount: priceAmount,
             amountInt: lowestPrice.price?.amountInt || priceAmount * 100,
             currency: lowestPrice.price?.currency || 'USD',
-            shop: lowestPrice.shop?.name || 'Unknown',
-            url: lowestPrice.url || `https://isthereanydeal.com/game/${gameId}/info/`
+            shop: shopName,
+            url: decorated.url,
+            affiliated: decorated.affiliated
           }
         })
       }
