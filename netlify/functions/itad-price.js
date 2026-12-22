@@ -174,11 +174,16 @@ async function handlerFunction(event, context) {
     // Get game names from query or body
     let gameNames = []
     let countryFromBody = undefined
+    let appIdsByGame = {}
+    let surfaceFromBody = 'deal'
     
     if (event.httpMethod === 'GET') {
       const names = event.queryStringParameters?.games
       if (names) {
         gameNames = Array.isArray(names) ? names : [names]
+      }
+      if (event.queryStringParameters?.surface) {
+        surfaceFromBody = event.queryStringParameters.surface
       }
     } else if (event.httpMethod === 'POST') {
       let body
@@ -195,6 +200,12 @@ async function handlerFunction(event, context) {
       }
       gameNames = body.games || []
       countryFromBody = body.country
+      if (body.appIds && typeof body.appIds === 'object') {
+        appIdsByGame = body.appIds
+      }
+      if (body.surface) {
+        surfaceFromBody = String(body.surface)
+      }
     }
 
     console.log('Game names to lookup:', gameNames)
@@ -265,7 +276,8 @@ async function handlerFunction(event, context) {
             url: lowestPrice.url,
             shopName,
             gameId,
-            surface: 'deal'
+            appId: appIdsByGame[gameName] || null,
+            surface: surfaceFromBody || 'deal'
           })
 
           // Extract price - amount is already in dollars (e.g., 44.95), amountInt is in cents (e.g., 4495)

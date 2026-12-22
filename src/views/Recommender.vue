@@ -143,9 +143,20 @@
 
     <!-- Similar Games Results -->
     <div v-else-if="similarGames.length > 0" class="card">
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <h5 class="mb-0"><i class="fas fa-thumbs-up"></i> Similar Games ({{ similarGames.length }})</h5>
-        <div class="d-flex gap-2">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h5 class="mb-0"><i class="fas fa-thumbs-up"></i> Similar Games ({{ visibleSimilarGames.length }})</h5>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div v-if="steamState.authenticated && !steamState.libraryPrivate && steamState.totalCount > 0" class="form-check form-switch mb-0 me-2">
+            <input
+              id="recHideOwned"
+              v-model="hideOwnedGames"
+              class="form-check-input"
+              type="checkbox"
+            >
+            <label class="form-check-label small text-light" for="recHideOwned">
+              Hide owned ({{ ownedSimilarCount }})
+            </label>
+          </div>
           <button 
             class="btn btn-outline-light btn-sm" 
             @click="copyCurrentUrl"
@@ -198,7 +209,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr v-for="game in similarGames" :key="game.appId">
+                    <tr v-for="game in visibleSimilarGames" :key="game.appId">
                       <td>
                         <a
                           :href="getSteamStoreUrl(game.appId, { surface: 'recommender' })"
@@ -209,6 +220,7 @@
                           {{ game.name }}
                         </a>
                         <span v-if="game.isFree" class="badge bg-success ms-2">Free</span>
+                        <span v-if="ownsGame(game.appId)" class="badge bg-info text-dark ms-2" title="In your Steam library">Owned</span>
                       </td>
                       <td>
                         <span v-if="game.reviewScoreDesc && game.reviewScoreDesc !== 'N/A'" 
@@ -231,12 +243,13 @@
                       </td>
                       <td>
                         <a 
-                          :href="getItadUrl(game.name)" 
-                          target="_blank" 
+                          :href="game.itadUrl || getItadUrl(game.name)" 
+                          target="_blank"
+                          rel="noopener noreferrer"
                           class="itad-link"
-                          title="View on IsThereAnyDeal"
+                          :title="game.itadPrice ? `Current lowest price: ${game.itadPrice}${game.itadShop ? ' at ' + game.itadShop : ''}` : 'View on IsThereAnyDeal'"
                         >
-                          ITAD
+                          {{ game.itadPrice || 'ITAD' }}
                         </a>
                       </td>
                       <td>
@@ -263,6 +276,10 @@
                     </tr>
                   </tbody>
                 </table>
+                <p class="small text-muted mb-0 mt-2">
+                  <i class="fas fa-handshake me-1"></i>
+                  Some store links include partner referral tags or Steamworks attribution (<code>utm_source=gamediscoverytool</code>) at no extra cost to you — deals are always ranked strictly by lowest price first.
+                </p>
         </div>
       </div>
     </div>
@@ -306,12 +323,14 @@
 </template>
 
 <script>
-import { ref, onMounted, watch } from 'vue'
+import { computed, ref, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import cubeService from '../services/cubeService'
 import { track } from '../services/analytics'
 import { getItadUrl } from '../services/itadService'
 import { getSteamStoreUrl } from '../services/outboundLinks'
+import { steamState, ownsGame } from '../services/steamAuth'
+import axios from 'axios'
 
 export default {
   name: 'Recommender',
@@ -322,6 +341,11 @@ export default {
     const showGameDropdown = ref(false)
     const selectedGame = ref(null)
     const similarGames = ref([])
+    const hideOwnedGames = ref(false)
+    const visibleSimilarGames = computed(() => (
+      hideOwnedGames.value ? similarGames.value.filter((g) => !ownsGame(g.appId)) : similarGames.value
+    ))
+    const ownedSimilarCount = computed(() => similarGames.value.filter((g) => ownsGame(g.appId)).length)
     const isLoading = ref(false)
     const hasSearched = ref(false)
     const similarSearchError = ref('')
@@ -430,7 +454,44 @@ export default {
         similarGames.value = results
         console.log('Found', results.length, 'similar games')
         
-        // No Steam price fetching; ITAD link shown instead
+        // Asynchronously hydrate top 25 similar games with live ITAD lowest deal + affiliate link
+        const topBatch = results.slice(0, 25).filter(g => !g.isFree && g.name)
+        if (topBatch.length > 0) {
+          const getUserCountry = () => {
+            try {
+              const locale = navigator.language || navigator.userLanguage || 'en-US'
+              return (locale.split('-')[1] || 'US').toUpperCase()
+            } catch {
+              return 'US'
+            }
+          }
+          axios.post(
+            '/.netlify/functions/itad-price',
+            {
+              games: topBatch.map(g => g.name),
+              appIds: Object.fromEntries(topBatch.map(g => [g.name, g.appId])),
+              surface: 'recommender',
+              country: getUserCountry()
+            },
+            { timeout: 20000, headers: { 'Content-Type': 'application/json' } }
+          ).then((res) => {
+            const priceMap = res.data?.data || {}
+            const symbols = { USD: '$', EUR: '€', GBP: '£', JPY: '¥' }
+            similarGames.value = similarGames.value.map((game) => {
+              const entry = priceMap[game.name]
+              if (!entry?.price?.amount) return game
+              const sym = symbols[entry.price.currency || 'USD'] || (entry.price.currency || '$')
+              return {
+                ...game,
+                itadPrice: `${sym}${Number(entry.price.amount).toFixed(2)}`,
+                itadUrl: entry.price.url || entry.url,
+                itadShop: entry.price.shop || null
+              }
+            })
+          }).catch(() => {
+            // Keep fallback ITAD info links when price service is unavailable
+          })
+        }
       } catch (error) {
         console.error('Error finding similar games:', error)
         const msg = String(error?.message || '').toLowerCase()
@@ -551,6 +612,15 @@ export default {
       // Preload search index early for instant dropdowns
       cubeService.prefetchWarmNames(10000).catch(() => {})
 
+      const initialAppId = Number(route.query.appId)
+      const initialName = typeof route.query.name === 'string' ? route.query.name : ''
+      if (Number.isFinite(initialAppId) && initialAppId > 0) {
+        selectedGame.value = { appId: initialAppId, name: initialName || `App ${initialAppId}` }
+        gameSearchQuery.value = selectedGame.value.name
+        await findSimilarGames()
+        return
+      }
+
       const initialQ = typeof route.query.q === 'string' ? route.query.q : ''
       if (initialQ && initialQ.trim().length >= 3) {
         gameSearchQuery.value = initialQ
@@ -640,7 +710,7 @@ export default {
       const tagText = sharedTags.length > 0 ? sharedTags.join(', ') : 'similar games'
 
       const gameList = first10Games.map(game => {
-        const steamLink = `https://store.steampowered.com/app/${game.appId}`
+        const steamLink = getSteamStoreUrl(game.appId, { surface: 'recommender_export' })
         const scoreText = game.similarityScore ? `${game.similarityScore}%` : 'N/A'
         const reviewsText = game.totalPositive && game.totalNegative ?
           (game.totalPositive + game.totalNegative).toLocaleString() : 'N/A'
@@ -667,6 +737,11 @@ export default {
       showGameDropdown,
       selectedGame,
       similarGames,
+      visibleSimilarGames,
+      hideOwnedGames,
+      ownedSimilarCount,
+      steamState,
+      ownsGame,
       isLoading,
       hasSearched,
       similarSearchError,

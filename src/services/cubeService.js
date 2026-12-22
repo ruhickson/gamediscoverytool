@@ -2964,6 +2964,263 @@ export async function getStateOfSteamDrilldownGames({
     .sort((a, b) => b.totalReviews - a.totalReviews || String(a.name || '').localeCompare(String(b.name || '')))
 }
 
+// Fetch Steam tags for a batch of appIds (chunked safely for large libraries)
+export async function getTagsForAppIds(appIds = []) {
+  const uniqueIds = [...new Set(appIds.map((id) => Number(id)).filter((id) => Number.isFinite(id) && id > 0))]
+  if (uniqueIds.length === 0) return new Map()
+
+  const CHUNK_SIZE = 120
+  const chunks = []
+  for (let i = 0; i < uniqueIds.length; i += CHUNK_SIZE) {
+    chunks.push(uniqueIds.slice(i, i + CHUNK_SIZE))
+  }
+
+  const chunkResults = await Promise.all(
+    chunks.map(async (chunk) => {
+      const query = {
+        dimensions: ['GameTags.appId', 'GameTags.tag'],
+        filters: [
+          { member: 'GameTags.appId', operator: 'equals', values: chunk.map(String) },
+          { member: 'GameTags.tag', operator: 'set' }
+        ],
+        limit: 25000
+      }
+      return queryCube(query, 4, 1.2, { analytics: true })
+    })
+  )
+
+  const tagsByApp = new Map()
+  for (const rows of chunkResults) {
+    for (const row of rows || []) {
+      const appId = Number(row['GameTags.appId'])
+      const tag = row['GameTags.tag']
+      if (!Number.isFinite(appId) || !tag) continue
+      let set = tagsByApp.get(appId)
+      if (!set) {
+        set = new Set()
+        tagsByApp.set(appId, set)
+      }
+      set.add(tag)
+    }
+  }
+  return tagsByApp
+}
+
+// Generate all k-combinations of an array
+function combinationsOf(items, k) {
+  const out = []
+  function walk(start, chosen) {
+    if (chosen.length === k) {
+      out.push([...chosen])
+      return
+    }
+    for (let i = start; i < items.length; i++) {
+      chosen.push(items[i])
+      walk(i + 1, chosen)
+      chosen.pop()
+    }
+  }
+  walk(0, [])
+  return out
+}
+
+// Find games released in [minDate, maxDate] with >= minPositiveReviews matching any 3-tag combo of topTags
+export async function findGamesMatchingTopTagCombos({
+  topTags = [],
+  minDate,
+  maxDate,
+  minPositiveReviews = 100,
+  includeAdultGames = false
+} = {}) {
+  const cleanTags = [...new Set(topTags.filter(Boolean))].slice(0, 5)
+  if (cleanTags.length < 3) {
+    return { combos: [], games: [] }
+  }
+
+  const allCombos = combinationsOf(cleanTags, 3).map((tags) => ({
+    key: tags.join(' + '),
+    tags,
+    count: 0
+  }))
+
+  const excludedAppIds = await resolveExcludedAppIds({ includeAdultGames })
+  const excludedSet = new Set(excludedAppIds.map(Number))
+
+  const query = {
+    measures: ['Games.totalPositiveReviews', 'Games.totalNegativeReviews', 'Games.hours'],
+    dimensions: [
+      'Games.appId',
+      'Games.name',
+      'Games.releaseDate',
+      'Games.reviewScoreDesc',
+      'Games.totalReviewsValue',
+      'Games.madeWithAi',
+      'GameTags.tag'
+    ],
+    timeDimensions: [{
+      dimension: 'Games.releaseDate',
+      dateRange: [minDate, maxDate]
+    }],
+    filters: [
+      { member: 'Games.type', operator: 'equals', values: ['game'] },
+      { member: 'Games.totalReviewsValue', operator: 'gte', values: [Number(minPositiveReviews)] },
+      { member: 'GameTags.tag', operator: 'equals', values: cleanTags }
+    ],
+    limit: 50000
+  }
+
+  const rows = await queryCube(query, 6, 1.5, { analytics: true })
+
+  // Group matched top-5 tags by appId
+  const byApp = new Map()
+  for (const row of rows || []) {
+    const appId = Number(row['Games.appId'])
+    if (!Number.isFinite(appId) || appId <= 0 || excludedSet.has(appId)) continue
+    const pos = Number(row['Games.totalPositiveReviews']) || 0
+    const neg = Number(row['Games.totalNegativeReviews']) || 0
+    const total = Number(row['Games.totalReviewsValue']) || (pos + neg) || 0
+    const tag = row['GameTags.tag']
+    let entry = byApp.get(appId)
+    if (!entry) {
+      const hoursRaw = row['Games.hours']
+      entry = {
+        appId,
+        name: row['Games.name'] || `App ${appId}`,
+        releaseDate: row['Games.releaseDate'] ? String(row['Games.releaseDate']).slice(0, 10) : '',
+        reviewScoreDesc: row['Games.reviewScoreDesc'] || 'N/A',
+        positiveReviews: pos,
+        negativeReviews: neg,
+        totalReviews: total,
+        scorePercent: (pos + neg) > 0 ? Math.round((pos / (pos + neg)) * 1000) / 10 : null,
+        hours: hoursRaw != null && Number(hoursRaw) > 0 ? Math.round(Number(hoursRaw) * 10) / 10 : null,
+        aiDisclosed: row['Games.madeWithAi'] === true || row['Games.madeWithAi'] === 'true',
+        matchedTagSet: new Set()
+      }
+      byApp.set(appId, entry)
+    } else {
+      if (pos > entry.positiveReviews) entry.positiveReviews = pos
+      if (neg > entry.negativeReviews) entry.negativeReviews = neg
+      if (total > entry.totalReviews) entry.totalReviews = total
+    }
+    if (tag && cleanTags.includes(tag)) {
+      entry.matchedTagSet.add(tag)
+    }
+  }
+
+  const matchedGames = []
+  for (const entry of byApp.values()) {
+    if (entry.positiveReviews < minPositiveReviews) continue
+    if (entry.matchedTagSet.size < 3) continue
+    const matchedTags = cleanTags.filter((t) => entry.matchedTagSet.has(t))
+    const matchingCombos = allCombos
+      .filter((c) => c.tags.every((t) => entry.matchedTagSet.has(t)))
+      .map((c) => c.key)
+    for (const c of allCombos) {
+      if (c.tags.every((t) => entry.matchedTagSet.has(t))) {
+        c.count += 1
+      }
+    }
+    matchedGames.push({
+      appId: entry.appId,
+      name: entry.name,
+      releaseDate: entry.releaseDate,
+      reviewScoreDesc: entry.reviewScoreDesc,
+      positiveReviews: entry.positiveReviews,
+      negativeReviews: entry.negativeReviews,
+      totalReviews: entry.totalReviews,
+      scorePercent: (entry.positiveReviews + entry.negativeReviews) > 0
+        ? Math.round((entry.positiveReviews / (entry.positiveReviews + entry.negativeReviews)) * 1000) / 10
+        : null,
+      hours: entry.hours,
+      aiDisclosed: entry.aiDisclosed,
+      matchedTags,
+      matchingCombos,
+      comboMatchCount: matchingCombos.length
+    })
+  }
+
+  matchedGames.sort((a, b) =>
+    b.comboMatchCount - a.comboMatchCount ||
+    b.positiveReviews - a.positiveReviews ||
+    (b.scorePercent || 0) - (a.scorePercent || 0)
+  )
+
+  allCombos.sort((a, b) => b.count - a.count || a.key.localeCompare(b.key))
+  return { combos: allCombos, games: matchedGames }
+}
+
+// Fetch Steam review scores, release dates, and playtime metadata for a batch of appIds
+export async function getGamesMetadataByAppIds(appIds = []) {
+  const uniqueIds = [...new Set(appIds.map((id) => Number(id)).filter((id) => Number.isFinite(id) && id > 0))]
+  if (uniqueIds.length === 0) return new Map()
+
+  const CHUNK_SIZE = 250
+  const chunks = []
+  for (let i = 0; i < uniqueIds.length; i += CHUNK_SIZE) {
+    chunks.push(uniqueIds.slice(i, i + CHUNK_SIZE))
+  }
+
+  const chunkResults = await Promise.all(
+    chunks.map(async (chunk) => {
+      const query = {
+        measures: ['Games.totalPositiveReviews', 'Games.totalNegativeReviews', 'Games.hours'],
+        dimensions: [
+          'Games.appId',
+          'Games.type',
+          'Games.name',
+          'Games.releaseDate',
+          'Games.reviewScoreDesc',
+          'Games.totalReviewsValue',
+          'Games.isFree',
+          'Games.madeWithAi'
+        ],
+        filters: [
+          { member: 'Games.appId', operator: 'equals', values: chunk.map(String) }
+        ],
+        limit: 5000
+      }
+      return queryCube(query, 4, 1.2, { analytics: true })
+    })
+  )
+
+  const map = new Map()
+  for (const rows of chunkResults) {
+    for (const row of rows || []) {
+      const appId = Number(row['Games.appId'])
+      if (!Number.isFinite(appId) || appId <= 0) continue
+      const pos = Number(row['Games.totalPositiveReviews']) || 0
+      const neg = Number(row['Games.totalNegativeReviews']) || 0
+      const total = Number(row['Games.totalReviewsValue']) || (pos + neg) || 0
+      const scorePercent = (pos + neg) > 0 ? Math.round((pos / (pos + neg)) * 1000) / 10 : null
+      // SteamDB-style Bayesian rating so high-volume masterpieces rank above 5-review 100% outliers
+      const qualityScore = scorePercent != null && total > 0
+        ? +(scorePercent - (scorePercent - 50) * Math.pow(2, -Math.log10(total + 1))).toFixed(2)
+        : 0
+      const hoursRaw = row['Games.hours']
+      const hours = hoursRaw != null && Number(hoursRaw) > 0 ? Math.round(Number(hoursRaw) * 10) / 10 : null
+      const existing = map.get(appId)
+      if (!existing || total > existing.totalReviews) {
+        map.set(appId, {
+          appId,
+          type: String(row['Games.type'] || '').toLowerCase() || 'game',
+          name: row['Games.name'] || `App ${appId}`,
+          releaseDate: row['Games.releaseDate'] ? String(row['Games.releaseDate']).slice(0, 10) : '',
+          reviewScoreDesc: row['Games.reviewScoreDesc'] || 'No user reviews',
+          positiveReviews: pos,
+          negativeReviews: neg,
+          totalReviews: total,
+          scorePercent,
+          qualityScore,
+          hours,
+          isFree: row['Games.isFree'] === true || row['Games.isFree'] === 'true',
+          aiDisclosed: row['Games.madeWithAi'] === true || row['Games.madeWithAi'] === 'true'
+        })
+      }
+    }
+  }
+  return map
+}
+
 export default {
   getAllTags,
   searchTagsByName,
@@ -2972,6 +3229,9 @@ export default {
   findDigMatches,
   getAppIdsForTag,
   getTagsForAppId,
+  getTagsForAppIds,
+  getGamesMetadataByAppIds,
+  findGamesMatchingTopTagCombos,
   getAllGames,
   searchGamesByName,
   findSimilarGames,

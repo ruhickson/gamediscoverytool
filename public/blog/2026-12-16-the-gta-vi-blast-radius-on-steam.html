@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>
+    if (window.top === window.self) {
+      window.location.replace("/blog/2026-12-16-the-gta-vi-blast-radius-on-steam");
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The GTA VI Blast Radius: 62 Days on Steam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #071022;
+      --bg-mid: #0d1a35;
+      --panel: #112142;
+      --panel-alt: #162a52;
+      --crimson: #e63946;
+      --crimson-hot: #ff2a4b;
+      --crimson-dim: rgba(230, 57, 70, 0.22);
+      --cobalt: #4b83f2;
+      --cobalt-bright: #7cb0ff;
+      --white: #ffffff;
+      --ink: #f4f7fc;
+      --muted: #b4c4e0;
+      --rule: rgba(255, 255, 255, 0.22);
+      --rule-strong: rgba(255, 255, 255, 0.85);
+      --font-display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+      --font-body: "Space Grotesk", "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 86% 6%, rgba(230, 57, 70, 0.18), transparent 38%),
+        radial-gradient(circle at 12% 24%, rgba(43, 89, 195, 0.22), transparent 44%),
+        linear-gradient(180deg, #071022 0%, #0b1730 55%, #081227 100%);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 24px 88px;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      border-top: 4px solid var(--crimson-hot);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 24px 0 26px;
+      margin-bottom: 30px;
+    }
+
+    .kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .kicker .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      background: var(--crimson);
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 4.7rem);
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+      color: var(--white);
+    }
+
+    h1 .accent-word {
+      color: var(--crimson-hot);
+    }
+
+    .lede {
+      font-size: 1.12rem;
+      color: #dbe6f8;
+      max-width: 72ch;
+      margin: 0 0 14px;
+      line-height: 1.58;
+    }
+
+    .lede:last-of-type {
+      margin-bottom: 0;
+    }
+
+    /* KPI Telemetry Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 0 0 36px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--white);
+      padding: 16px 16px 14px;
+      position: relative;
+    }
+
+    .stat.hot {
+      border-top-color: var(--crimson-hot);
+      background: linear-gradient(180deg, rgba(230, 57, 70, 0.14) 0%, var(--panel) 60%);
+    }
+
+    .stat .n {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 2.35rem;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--white);
+    }
+
+    .stat.hot .n {
+      color: var(--crimson-hot);
+    }
+
+    .stat .l {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .stat .sub {
+      font-size: 12.5px;
+      color: #dbe6f8;
+      margin-top: 4px;
+    }
+
+    /* Editorial Copy Blocks */
+    .copy {
+      max-width: 76ch;
+      margin: 0 0 30px;
+      color: #e4ecf8;
+      font-size: 1.02rem;
+    }
+
+    .copy p {
+      margin: 0 0 1em;
+    }
+
+    .copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Chart Cards — Sharp, Edgy, High-Contrast */
+    .figures {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .figure {
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--crimson-hot);
+      padding: 22px 22px 18px;
+      box-shadow: 0 14px 36px rgba(2, 6, 18, 0.52);
+    }
+
+    .figure.bonus {
+      border-left-color: var(--white);
+    }
+
+    .figure-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson-hot);
+      margin: 0 0 4px;
+    }
+
+    .figure.bonus .eyebrow {
+      color: var(--cobalt-bright);
+    }
+
+    .figure-meta h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin: 0 0 6px;
+      color: var(--white);
+    }
+
+    .figure-meta .cap {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 72ch;
+    }
+
+    /* Sharp Segmented Controls */
+    .axis-switch {
+      display: inline-flex;
+      border: 1px solid var(--white);
+      background: var(--bg-deep);
+      flex-shrink: 0;
+    }
+
+    .axis-switch button {
+      border: 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .axis-switch button:last-child {
+      border-right: 0;
+    }
+
+    .axis-switch button[aria-pressed="true"] {
+      background: var(--crimson-hot);
+      color: var(--white);
+    }
+
+    .axis-switch button:hover:not([aria-pressed="true"]) {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+    }
+
+    .chart {
+      width: 100%;
+      height: 400px;
+    }
+
+    .chart.dumbbell {
+      height: 490px;
+    }
+
+    .commentary {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(7, 16, 34, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 3px solid var(--white);
+      color: #dbe6f8;
+      font-size: 0.95rem;
+    }
+
+    .commentary p {
+      margin: 0 0 0.55em;
+    }
+
+    .commentary p:last-child {
+      margin-bottom: 0;
+    }
+
+    .commentary strong {
+      color: var(--white);
+    }
+
+    /* Standouts 3-Column Table */
+    .standouts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .standout-col {
+      background: rgba(7, 16, 34, 0.72);
+      border: 1px solid var(--rule);
+      padding: 14px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .standout-col h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--crimson-hot);
+      color: var(--white);
+    }
+
+    .standout-col.launch-col h3 {
+      border-bottom-color: var(--white);
+    }
+
+    .standout-col.post-col h3 {
+      border-bottom-color: var(--cobalt-bright);
+    }
+
+    .standout-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+      font-size: 0.88rem;
+    }
+
+    .standout-item:last-child {
+      border-bottom: 0;
+    }
+
+    .standout-name {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .standout-name:hover {
+      color: var(--crimson-hot);
+      text-decoration: underline;
+    }
+
+    .standout-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .ai-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 4px;
+      margin-left: 5px;
+      background: var(--crimson);
+      color: var(--white);
+      vertical-align: middle;
+    }
+
+    .note-banner {
+      margin-top: 36px;
+      padding: 16px 18px;
+      border: 1px solid var(--rule-strong);
+      background: rgba(230, 57, 70, 0.08);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #dbe6f8;
+    }
+
+    footer.note {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer.note a {
+      color: var(--crimson-hot);
+    }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .standouts-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .site { padding: 14px 14px 60px; }
+      .figure { padding: 14px; }
+      .chart { height: 340px; }
+      .chart.dumbbell { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="masthead">
+      <div class="kicker">
+        <span>RU HICKSON · GAME DISCOVERY TOOL</span>
+        <span class="tag-pill">PROTOTYPE DISPATCH · DEC 16, 2026</span>
+      </div>
+      <h1>The <span class="accent-word">GTA VI</span> Blast Radius on Steam</h1>
+      <p class="lede">
+        For months, every publisher calendar in PC gaming revolved around a single date: <strong>November 19, 2026</strong>.
+        Nearly a month past launch, we pulled all <strong>9,007 Steam releases</strong> from <strong>October 19 through December 15, 2026</strong> to measure who fled early, who braved the crater, and what happened to player attention.
+      </p>
+    </header>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="n" id="kpi-pre-rate">—</div>
+        <div class="l">Pre-GTA Pace (Oct 19–Nov 18)</div>
+        <div class="sub" id="kpi-pre-sub">—</div>
+      </div>
+      <div class="stat hot">
+        <div class="n" id="kpi-post-rate">—</div>
+        <div class="l">Blast-Radius Pace (Nov 19–29)</div>
+        <div class="sub" id="kpi-post-sub">—</div>
+      </div>
+      <div class="stat hot">
+        <div class="n" id="kpi-rev-drop">—</div>
+        <div class="l">Launch-Window Review Drop</div>
+        <div class="sub" id="kpi-rev-sub">—</div>
+      </div>
+      <div class="stat">
+        <div class="n" id="kpi-ai-shift">—</div>
+        <div class="l">Post-GTA AI-Disclosed Share</div>
+        <div class="sub" id="kpi-ai-sub">—</div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <p>
+        Even though <em>Grand Theft Auto VI</em> didn’t launch natively on Steam on Day 1, its gravitational pull warped the PC release calendar anyway.
+        Studios front-loaded launches into late October and early November—peaking at <strong>330 games in a single day on November 5</strong>—before daily volume fell <strong>31.4%</strong> across the Nov 19–29 launch window and rebounded sharply in December.
+      </p>
+    </div>
+
+    <div class="figures">
+      <!-- CHART 1 -->
+      <section class="figure">
+        <div class="figure-head">
+          <div class="figure-meta">
+            <p class="eyebrow">FIGURE 01 · DAILY RELEASE VOLUME</p>
+            <h2>Games Released Per Day on Steam (Oct 19 – Dec 15, 2026)</h2>
+            <p class="cap">
+              Daily Steam game launches across the GTA VI release window. Crimson bars mark the pre-launch stampede; rose bars highlight the Nov 19–29 blast radius; warm cobalt shows the December rebound.
+            </p>
+          </div>
+          <div class="axis-switch" role="group" aria-label="Chart 1 overlay">
+            <button type="button" id="c1-raw" aria-pressed="true">Daily + 7d Avg</button>
+            <button type="button" id="c1-yoy" aria-pressed="false">Compare 2025</button>
+          </div>
+        </div>
+        <div id="chart-releases" class="chart"></div>
+        <div class="commentary">
+          <p>
+            <strong>The Front-Loaded Stampede:</strong> From Oct 19 to Nov 18, Steam absorbed <strong>5,259 games (169.6/day)</strong>—nearly <strong>2.4×</strong> the release pace of the exact same dates in 2025 (71.2/day). Peak density hit <strong>330 launches on Nov 5</strong>, exactly two weeks ahead of GTA VI.
+          </p>
+          <p>
+            <strong>The Blast-Radius Dip &amp; December Snapback:</strong> Across the 11-day launch window (Nov 19–29), daily releases fell <strong>31.4% to 116.4/day</strong> (1,280 games), with weekday launches cooling from 200–330/day down to 126–174/day. As soon as the calendar flipped to Nov 30–Dec 1, pent-up launches snapped right back to <strong>220–249 games/day</strong> (post-GTA average overall: <strong>138.8/day</strong>, -18.2% vs. pre-GTA).
+          </p>
+        </div>
+      </section>
+
+      <!-- CHART 2 -->
+      <section class="figure">
+        <div class="figure-head">
+          <div class="figure-meta">
+            <p class="eyebrow">FIGURE 02 · DAILY REVIEW ATTENTION</p>
+            <h2>Total Steam Reviews of Games Released Each Day</h2>
+            <p class="cap">
+              Cumulative Steam reviews earned by all games launching on each date. Toggle off the Nov 4 outlier (<em>ROB RUN</em>, 61.6k reviews) to inspect the day-to-day attention drop clearly.
+            </p>
+          </div>
+          <div class="axis-switch" role="group" aria-label="Chart 2 scale">
+            <button type="button" id="c2-all" aria-pressed="true">All Games</button>
+            <button type="button" id="c2-capped" aria-pressed="false">Zoomed (&lt;25k Cap)</button>
+          </div>
+        </div>
+        <div id="chart-reviews" class="chart"></div>
+        <div class="commentary">
+          <p>
+            <strong>A 65% Drop in Player Oxygen:</strong> Pre-GTA launches averaged <strong>8,669 reviews per release day</strong> (peaking at <strong>68,521</strong> on Nov 4 and <strong>23,166</strong> on Oct 28). Across the Nov 19–29 GTA VI blast radius, daily review totals fell to <strong>3,002/day</strong> (33,024 total)—with GTA VI’s actual launch day (Nov 19) pulling just <strong>2,767 reviews across all 169 Steam releases combined</strong>.
+          </p>
+          <p>
+            A few nimble indies did punch through the Thanksgiving week quiet—led by <em>SHRED A BILLION</em> (3,533 reviews on Nov 24) and <em>No Asteroids</em> (2,459)—before bigger December launches like <em>Warhammer 40,000: Dawn of War IV</em> (Dec 3, 8,524 reviews) and <em>Drunken Goddess Reflux</em> (Dec 8, 12,320 reviews) restored Steam’s normal review velocity.
+          </p>
+        </div>
+      </section>
+
+      <!-- CHART 3 -->
+      <section class="figure">
+        <div class="figure-head">
+          <div class="figure-meta">
+            <p class="eyebrow">FIGURE 03 · GENRE &amp; TAG PAIR SHIFTS</p>
+            <h2>Vertical Dumbbell: Top 10 Growing &amp; Top 5 Waning Tag Pairs</h2>
+            <p class="cap">
+              Comparing equal 27-day windows by release volume: <strong>Pre-GTA (Oct 23–Nov 18 · 4,889 games)</strong> hollow white dots vs. <strong>Post-GTA (Nov 19–Dec 15 · 3,748 games)</strong> solid dots. Ubiquitous tags (Singleplayer, Indie, Action, Adventure, 2D, 3D, Casual) excluded.
+            </p>
+          </div>
+          <div class="axis-switch" role="group" aria-label="Dumbbell Y scale">
+            <button type="button" id="c3-split" aria-pressed="true">Split Y-Scale</button>
+            <button type="button" id="c3-unified" aria-pressed="false">Unified Y-Scale</button>
+          </div>
+        </div>
+        <div id="chart-dumbbell" class="chart dumbbell"></div>
+        <div class="commentary">
+          <p>
+            <strong>The Cozy &amp; Co-Op Counter-Programming Wave:</strong> Even while overall Steam volume fell 23.3% between equal 27-day windows, every single one of the Top 10 growing tag pairs belongs to the same counter-programming lane: <strong>social co-op &amp; cozy simulators</strong>—led by <em>Online Co-Op + Simulation</em> (+49), <em>Cleaning + Simulation</em> (+44), <em>Cozy + First-Person</em> (+36), <em>First-Person + Job Simulator</em> (+35), and <em>Hobby Sim + Simulation</em> (+35).
+          </p>
+          <p>
+            <strong>Core PC Systems Fled Ahead of Launch:</strong> Every single one of the Top 5 waning tag pairs sits in hardcore PC territory—<strong>Roguelike + Roguelite (-190)</strong>, <strong>Simulation + Strategy (-169)</strong>, <strong>Roguelike + Strategy (-161)</strong>, <strong>Atmospheric + Dark (-153)</strong>, and <strong>Roguelite + Strategy (-152)</strong>—front-loading heavily before Nov 19.
+          </p>
+        </div>
+      </section>
+
+      <!-- CHART 4 -->
+      <section class="figure">
+        <div class="figure-head">
+          <div class="figure-meta">
+            <p class="eyebrow">FIGURE 04 · THE AI FLOOD NEVER BLINKED</p>
+            <h2>AI-Disclosed vs. Non-AI Releases Across the GTA VI Window</h2>
+            <p class="cap">
+              Daily release volume split between games declaring generative AI usage (crimson) and games with no AI disclosure (warm cobalt). Switch to 100% Share to see AI’s steady climb toward 60%+.
+            </p>
+          </div>
+          <div class="axis-switch" role="group" aria-label="Chart 4 mode">
+            <button type="button" id="c4-count" aria-pressed="true">Daily Area</button>
+            <button type="button" id="c4-share" aria-pressed="false">100% Share</button>
+          </div>
+        </div>
+        <div id="chart-ai-area" class="chart"></div>
+        <div class="commentary">
+          <p>
+            <strong>Human Studios Dodged GTA VI; AI Pipelines Didn’t:</strong> Before Nov 19, AI-disclosed releases accounted for <strong>54.1%</strong> of all Steam launches. After Nov 19, that share climbed to <strong>58.6%</strong>—peaking at <strong>75%</strong> on Nov 28 and consistently sitting between <strong>60% and 69%</strong> across December.
+          </p>
+          <p>
+            When traditional teams step off the calendar to avoid getting buried by a once-a-decade blockbuster, high-velocity AI-assisted pipelines keep publishing straight into the gap.
+          </p>
+        </div>
+      </section>
+
+      <!-- BONUS CHART 5 -->
+      <section class="figure bonus">
+        <div class="figure-head">
+          <div class="figure-meta">
+            <p class="eyebrow">BONUS FIGURE 05 · BREAKOUT TRACTION &amp; BRAVE LAUNCHES</p>
+            <h2>Who Survived the Blast Radius? Daily 100+ Review Breakouts</h2>
+            <p class="cap">
+              Count of games launched each day that crossed 100+ and 1,000+ Steam reviews—separating genuine player traction from zero-engagement volume—plus the standout titles from each phase.
+            </p>
+          </div>
+        </div>
+        <div id="chart-breakouts" class="chart" style="height: 330px;"></div>
+
+        <div class="standouts-grid" id="standouts-grid"></div>
+      </section>
+    </div>
+
+    <div class="note-banner">
+      DATA WINDOW: OCT 19, 2026 – DEC 15, 2026 (58 DAYS · 9,007 UNIQUE STEAM GAMES · 155,144 TAG ROWS).
+      REFRESH COMMAND: <code>node scripts/build-gta-impact-data.mjs</code> AFTER DEC 19 TO INCLUDE FINAL FOUR DAYS.
+    </div>
+
+    <footer class="note">
+      <p>
+        Prototype dispatch drafted for <a href="https://gamediscoverytool.com">Game Discovery Tool</a> ·
+        Bluesky: <a href="https://bsky.app/profile/hotbottledog.com" target="_blank" rel="noopener noreferrer">@hotbottledog.com</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const CRIMSON = "#e63946";
+    const CRIMSON_HOT = "#ff2a4b";
+    const COBALT = "#3b76e8";
+    const COBALT_LIGHT = "#7cb0ff";
+    const WHITE = "#ffffff";
+    const MUTED = "#b4c4e0";
+    const MONO = "JetBrains Mono, Consolas, monospace";
+    const BODY = "Space Grotesk, Segoe UI, sans-serif";
+    const DISPLAY = "Barlow Condensed, Impact, sans-serif";
+
+    const tooltipTheme = {
+      backgroundColor: "#071022",
+      borderColor: "#ffffff",
+      borderWidth: 1.5,
+      padding: [10, 14],
+      textStyle: { color: "#ffffff", fontFamily: BODY, fontSize: 12.5 },
+      confine: true
+    };
+
+    const fmtDateShort = (iso) => {
+      if (!iso) return "";
+      const [, m, d] = iso.split("-");
+      const months = ["", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+      return `${months[Number(m)]} ${Number(d)}`;
+    };
+
+    function rollingAvg(arr, win = 7) {
+      return arr.map((_, idx) => {
+        if (arr[idx] == null) return null;
+        let sum = 0;
+        let count = 0;
+        for (let j = Math.max(0, idx - win + 1); j <= idx; j++) {
+          if (arr[j] != null) {
+            sum += arr[j];
+            count++;
+          }
+        }
+        return count ? +(sum / count).toFixed(1) : null;
+      });
+    }
+
+    function gtaMarkers(dates) {
+      const gtaIdx = dates.indexOf("2026-11-19");
+      const areas = [
+        [
+          {
+            xAxis: "2026-11-19",
+            itemStyle: { color: "rgba(230, 57, 70, 0.14)" },
+            label: {
+              show: true,
+              position: "insideTop",
+              formatter: "BLAST RADIUS",
+              color: "#ff6b78",
+              fontFamily: MONO,
+              fontSize: 10,
+              fontWeight: 700,
+              distance: 8
+            }
+          },
+          { xAxis: "2026-11-29" }
+        ]
+      ];
+      return {
+        markLine: {
+          silent: true,
+          symbol: ["none", "none"],
+          lineStyle: { color: WHITE, width: 2, type: "solid" },
+          label: {
+            show: true,
+            position: "insideEndTop",
+            formatter: "▼ GTA VI · NOV 19",
+            backgroundColor: CRIMSON_HOT,
+            color: WHITE,
+            padding: [4, 7],
+            fontFamily: MONO,
+            fontSize: 10.5,
+            fontWeight: 700,
+            distance: 6
+          },
+          data: gtaIdx >= 0 ? [{ xAxis: "2026-11-19" }] : []
+        },
+        markArea: { silent: true, data: areas }
+      };
+    }
+
+    function whiteXAxis(dates) {
+      return {
+        type: "category",
+        data: dates,
+        axisLine: { show: true, lineStyle: { color: WHITE, width: 1.5 } },
+        axisTick: { show: true, alignWithLabel: true, length: 5, lineStyle: { color: WHITE, width: 1.2 } },
+        axisLabel: {
+          color: WHITE,
+          fontFamily: MONO,
+          fontSize: 10.5,
+          fontWeight: 600,
+          interval: 0,
+          formatter: (val, idx) => {
+            if (val === "2026-11-19" || idx === 0 || idx === dates.length - 1) {
+              return fmtDateShort(val);
+            }
+            if (idx % 7 === 0 && idx < dates.length - 3 && Math.abs(idx - dates.indexOf("2026-11-19")) >= 3) {
+              return fmtDateShort(val);
+            }
+            return "";
+          }
+        },
+        splitLine: { show: false }
+      };
+    }
+
+    function whiteYAxis(name = "", extra = {}) {
+      return {
+        type: "value",
+        name,
+        nameTextStyle: { color: WHITE, fontFamily: MONO, fontSize: 10.5, fontWeight: 700, padding: [0, 0, 6, 0] },
+        axisLine: { show: true, lineStyle: { color: WHITE, width: 1.5 } },
+        axisTick: { show: true, length: 5, lineStyle: { color: WHITE, width: 1.2 } },
+        axisLabel: { color: WHITE, fontFamily: MONO, fontSize: 10.5, fontWeight: 600 },
+        splitLine: { show: true, lineStyle: { color: "rgba(255, 255, 255, 0.14)", type: "dashed" } },
+        ...extra
+      };
+    }
+
+    let DATA = null;
+    const charts = {};
+
+    function populateKpis() {
+      const k = DATA.kpis;
+      const blastDropPct = (((k.launchWindowPerDay - k.prePerDay) / k.prePerDay) * 100).toFixed(1);
+      const revDropPct = (((k.launchWindowReviewsPerDay - k.preReviewsPerDay) / k.preReviewsPerDay) * 100).toFixed(0);
+      document.getElementById("kpi-pre-rate").textContent = `${k.prePerDay}/d`;
+      document.getElementById("kpi-pre-sub").textContent = `${k.preGames.toLocaleString()} games · Peak ${k.peakReleaseDay.count} (${fmtDateShort(k.peakReleaseDay.date)})`;
+      document.getElementById("kpi-post-rate").textContent = `${k.launchWindowPerDay}/d`;
+      document.getElementById("kpi-post-sub").textContent = `${blastDropPct}% vs. pre-GTA (${k.postPerDay}/d post overall)`;
+      document.getElementById("kpi-rev-drop").textContent = `${revDropPct}%`;
+      document.getElementById("kpi-rev-sub").textContent = `${k.launchWindowReviewsPerDay.toLocaleString()}/d Nov 19–29 vs. ${k.preReviewsPerDay.toLocaleString()}/d pre`;
+      document.getElementById("kpi-ai-shift").textContent = `${k.postAiShare}%`;
+      document.getElementById("kpi-ai-sub").textContent = `Up from ${k.preAiShare}% before GTA VI`;
+    }
+
+    // CHART 1: Daily Games Released
+    let c1Mode = "raw";
+    function renderChart1() {
+      const dates = DATA.daily.map((d) => d.date);
+      const totals = DATA.daily.map((d) => d.total);
+      const avg7 = rollingAvg(totals, 7);
+      const y2025 = DATA.daily.map((d) => d.y2025);
+      const markers = gtaMarkers(dates);
+
+      const barData = DATA.daily.map((d) => ({
+        value: d.total,
+        itemStyle: {
+          color: d.date < "2026-11-19"
+            ? new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: CRIMSON_HOT },
+                { offset: 1, color: "rgba(185, 28, 44, 0.55)" }
+              ])
+            : d.date <= "2026-11-29"
+              ? "#ff8a93"
+              : new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: COBALT_LIGHT },
+                  { offset: 1, color: "rgba(43, 89, 195, 0.55)" }
+                ]),
+          borderColor: "rgba(255,255,255,0.22)",
+          borderWidth: 0.5
+        }
+      }));
+
+      const series = [
+        {
+          name: "2026 Releases",
+          type: "bar",
+          barWidth: "72%",
+          itemStyle: { color: CRIMSON_HOT },
+          data: barData,
+          markLine: markers.markLine,
+          markArea: markers.markArea,
+          markPoint: {
+            symbol: "pin",
+            symbolSize: 44,
+            itemStyle: { color: WHITE },
+            label: { color: "#071022", fontFamily: MONO, fontSize: 10, fontWeight: 700 },
+            data: [{ name: "Peak", coord: ["2026-11-05", 330], value: "330" }]
+          }
+        },
+        {
+          name: "2026 7-Day Avg",
+          type: "line",
+          data: avg7,
+          symbol: "none",
+          smooth: 0.25,
+          lineStyle: { color: WHITE, width: 2.5 },
+          itemStyle: { color: WHITE },
+          z: 5
+        }
+      ];
+
+      if (c1Mode === "yoy") {
+        series.push({
+          name: "2025 Same Dates (7d Avg)",
+          type: "line",
+          data: rollingAvg(y2025, 7),
+          symbol: "none",
+          smooth: 0.25,
+          lineStyle: { color: COBALT_LIGHT, width: 2.2, type: "dashed" },
+          itemStyle: { color: COBALT_LIGHT },
+          z: 4
+        });
+      }
+
+      charts.releases.setOption({
+        animationDuration: 550,
+        tooltip: {
+          ...tooltipTheme,
+          trigger: "axis",
+          axisPointer: { type: "line", lineStyle: { color: WHITE, width: 1 } },
+          formatter(params) {
+            const idx = params[0].dataIndex;
+            const d = DATA.daily[idx];
+            if (d.pending) return `<b>${fmtDateShort(d.date)}, 2026</b><br/><span style="color:#b4c4e0">Upcoming / not yet ingested</span>`;
+            const pctAi = d.total ? ((d.ai / d.total) * 100).toFixed(0) : 0;
+            return [
+              `<b style="font-family:${MONO}">${d.date}</b>`,
+              `2026 Releases: <b style="color:${CRIMSON_HOT}">${d.total}</b> (${pctAi}% AI)`,
+              `2025 Same Date: <b>${d.y2025 ?? "—"}</b>`,
+              d.topGame ? `Top Launch: <b>${d.topGame.name}</b> (${d.topGame.reviews.toLocaleString()} rev)` : ""
+            ].filter(Boolean).join("<br/>");
+          }
+        },
+        legend: {
+          top: 0,
+          right: 6,
+          itemGap: 20,
+          textStyle: { color: WHITE, fontFamily: MONO, fontSize: 11 }
+        },
+        grid: { left: 54, right: 20, top: 44, bottom: 38 },
+        xAxis: whiteXAxis(dates),
+        yAxis: whiteYAxis("GAMES / DAY"),
+        series
+      }, { notMerge: true });
+    }
+
+    // CHART 2: Daily Total Reviews
+    let c2Capped = false;
+    function renderChart2() {
+      const dates = DATA.daily.map((d) => d.date);
+      const markers = gtaMarkers(dates);
+      const revData = DATA.daily.map((d) => ({
+        value: d.reviews,
+        itemStyle: {
+          color: d.date < "2026-11-19"
+            ? new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: CRIMSON_HOT },
+                { offset: 1, color: "#7f1422" }
+              ])
+            : new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: WHITE },
+                { offset: 1, color: COBALT }
+              ])
+        }
+      }));
+
+      charts.reviews.setOption({
+        animationDuration: 550,
+        tooltip: {
+          ...tooltipTheme,
+          trigger: "axis",
+          axisPointer: { type: "shadow" },
+          formatter(params) {
+            const d = DATA.daily[params[0].dataIndex];
+            if (d.pending) return `<b>${fmtDateShort(d.date)}, 2026</b><br/>Pending release date`;
+            return [
+              `<b style="font-family:${MONO}">${d.date}</b>`,
+              `Total Reviews: <b style="color:${CRIMSON_HOT}">${d.reviews.toLocaleString()}</b>`,
+              `Games Released: <b>${d.total}</b> (avg ${d.total ? Math.round(d.reviews / d.total) : 0}/game)`,
+              d.topGame ? `Biggest Title: <b>${d.topGame.name}</b> (${d.topGame.reviews.toLocaleString()} rev)` : ""
+            ].filter(Boolean).join("<br/>");
+          }
+        },
+        grid: { left: 66, right: 20, top: 44, bottom: 38 },
+        xAxis: whiteXAxis(dates),
+        yAxis: whiteYAxis("TOTAL REVIEWS", {
+          max: c2Capped ? 25000 : null,
+          axisLabel: {
+            color: WHITE,
+            fontFamily: MONO,
+            fontSize: 10.5,
+            fontWeight: 600,
+            formatter: (v) => (v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v)
+          }
+        }),
+        series: [
+          {
+            name: "Total Reviews",
+            type: "bar",
+            barWidth: "74%",
+            data: revData,
+            markLine: markers.markLine,
+            markArea: markers.markArea,
+            markPoint: {
+              symbol: "rect",
+              symbolSize: [108, 22],
+              symbolOffset: [0, -16],
+              itemStyle: { color: "#071022", borderColor: WHITE, borderWidth: 1.5 },
+              label: { color: WHITE, fontFamily: MONO, fontSize: 9.5, fontWeight: 700 },
+              data: [
+                { coord: ["2026-11-04", c2Capped ? 25000 : 68521], value: "NOV 4 · 68.5K" },
+                { coord: ["2026-12-03", 17913], value: "DEC 3 · 17.9K" }
+              ]
+            }
+          }
+        ]
+      }, { notMerge: true });
+    }
+
+    // CHART 3: Vertical Dumbbell Plot (Top 10 Growing & Top 5 Waning Tag Pairs)
+    let c3Split = true;
+    function renderChart3() {
+      const growing = DATA.tagPairs.growing;
+      const waning = DATA.tagPairs.waning;
+
+      const wrapPair = (s) => s.replace(" + ", "\n+ ");
+
+      function makeDumbbellSeries(items, xAxisIndex, yAxisIndex, color, prefix) {
+        const stemSeries = {
+          name: `${prefix} Change`,
+          type: "custom",
+          xAxisIndex,
+          yAxisIndex,
+          silent: true,
+          renderItem(params, api) {
+            const idx = api.value(0);
+            const yBefore = api.coord([idx, api.value(1)]);
+            const yAfter = api.coord([idx, api.value(2)]);
+            const topY = Math.min(yBefore[1], yAfter[1]);
+            const delta = api.value(3);
+            return {
+              type: "group",
+              children: [
+                {
+                  type: "line",
+                  shape: { x1: yBefore[0], y1: yBefore[1], x2: yAfter[0], y2: yAfter[1] },
+                  style: { stroke: WHITE, lineWidth: 2.5 }
+                },
+                {
+                  type: "text",
+                  style: {
+                    text: delta > 0 ? `+${delta}` : `${delta}`,
+                    x: yBefore[0],
+                    y: topY - 14,
+                    fill: delta > 0 ? CRIMSON_HOT : COBALT_LIGHT,
+                    font: `700 11px ${MONO}`,
+                    textAlign: "center",
+                    textVerticalAlign: "bottom"
+                  }
+                }
+              ]
+            };
+          },
+          data: items.map((d, i) => [i, d.before, d.after, d.delta]),
+          z: 3
+        };
+
+        const beforeDots = {
+          name: "Pre-GTA (Oct 23–Nov 18)",
+          type: "scatter",
+          xAxisIndex,
+          yAxisIndex,
+          symbolSize: 11,
+          itemStyle: { color: "#0d1a35", borderColor: WHITE, borderWidth: 2.2 },
+          data: items.map((d, i) => ({ value: [i, d.before], meta: d })),
+          z: 5
+        };
+
+        const afterDots = {
+          name: prefix === "Growing" ? "Post-GTA · Growing" : "Post-GTA · Waning",
+          type: "scatter",
+          xAxisIndex,
+          yAxisIndex,
+          symbolSize: 12,
+          itemStyle: { color, borderColor: WHITE, borderWidth: 1.5 },
+          data: items.map((d, i) => ({ value: [i, d.after], meta: d })),
+          z: 6
+        };
+
+        return [stemSeries, beforeDots, afterDots];
+      }
+
+      const commonTooltip = {
+        ...tooltipTheme,
+        trigger: "item",
+        formatter(params) {
+          const m = params.data?.meta;
+          if (!m) return "";
+          const sign = m.delta >= 0 ? "+" : "";
+          const col = m.delta >= 0 ? CRIMSON_HOT : COBALT_LIGHT;
+          return [
+            `<b style="font-size:13px">${m.pair}</b>`,
+            `Pre-GTA (27d): <b>${m.before}</b> games (${m.beforePct}%)`,
+            `Post-GTA (27d): <b>${m.after}</b> games (${m.afterPct}%)`,
+            `Volume Shift: <b style="color:${col}">${sign}${m.delta} games</b>`
+          ].join("<br/>");
+        }
+      };
+
+      if (c3Split) {
+        const gMax = Math.ceil(Math.max(...growing.map((d) => Math.max(d.before, d.after))) / 20) * 20 + 20;
+        const wMax = Math.ceil(Math.max(...waning.map((d) => Math.max(d.before, d.after))) / 100) * 100 + 60;
+
+        charts.dumbbell.setOption({
+          animationDuration: 600,
+          tooltip: commonTooltip,
+          title: [
+            {
+              text: "▲ TOP 10 GROWING TAG PAIRS (BY VOLUME)",
+              left: 48,
+              top: 36,
+              textStyle: { color: CRIMSON_HOT, fontFamily: MONO, fontSize: 11.5, fontWeight: 700 }
+            },
+            {
+              text: "▼ TOP 5 WANING TAG PAIRS",
+              left: "69%",
+              top: 36,
+              textStyle: { color: COBALT_LIGHT, fontFamily: MONO, fontSize: 11.5, fontWeight: 700 }
+            }
+          ],
+          legend: {
+            top: 4,
+            left: "center",
+            itemGap: 24,
+            data: ["Pre-GTA (Oct 23–Nov 18)", "Post-GTA · Growing", "Post-GTA · Waning"],
+            textStyle: { color: WHITE, fontFamily: MONO, fontSize: 11 }
+          },
+          grid: [
+            { left: 48, right: "35%", top: 86, bottom: 112 },
+            { left: "69%", right: 18, top: 86, bottom: 112 }
+          ],
+          xAxis: [
+            {
+              type: "category",
+              gridIndex: 0,
+              data: growing.map((d) => wrapPair(d.pair)),
+              axisLine: { lineStyle: { color: WHITE, width: 1.5 } },
+              axisTick: { show: true, alignWithLabel: true, lineStyle: { color: WHITE } },
+              axisLabel: { color: WHITE, fontFamily: BODY, fontSize: 10.5, fontWeight: 600, interval: 0, rotate: 32, margin: 10 }
+            },
+            {
+              type: "category",
+              gridIndex: 1,
+              data: waning.map((d) => wrapPair(d.pair)),
+              axisLine: { lineStyle: { color: WHITE, width: 1.5 } },
+              axisTick: { show: true, alignWithLabel: true, lineStyle: { color: WHITE } },
+              axisLabel: { color: WHITE, fontFamily: BODY, fontSize: 10.5, fontWeight: 600, interval: 0, rotate: 32, margin: 10 }
+            }
+          ],
+          yAxis: [
+            whiteYAxis("GAMES", { gridIndex: 0, min: 0, max: gMax }),
+            whiteYAxis("GAMES", { gridIndex: 1, min: 0, max: wMax })
+          ],
+          series: [
+            ...makeDumbbellSeries(growing, 0, 0, CRIMSON_HOT, "Growing"),
+            ...makeDumbbellSeries(waning, 1, 1, COBALT_LIGHT, "Waning")
+          ]
+        }, { notMerge: true });
+      } else {
+        const allItems = [...growing, ...waning];
+        const yMax = Math.ceil(Math.max(...allItems.map((d) => Math.max(d.before, d.after))) / 100) * 100 + 60;
+
+        charts.dumbbell.setOption({
+          animationDuration: 600,
+          tooltip: commonTooltip,
+          title: [],
+          legend: {
+            top: 8,
+            left: "center",
+            data: ["Pre-GTA (Oct 23–Nov 18)", "Post-GTA (Nov 19–Dec 15)"],
+            textStyle: { color: WHITE, fontFamily: MONO, fontSize: 10.5 }
+          },
+          grid: { left: 54, right: 20, top: 56, bottom: 118 },
+          xAxis: {
+            type: "category",
+            data: allItems.map((d) => wrapPair(d.pair)),
+            axisLine: { lineStyle: { color: WHITE, width: 1.5 } },
+            axisTick: { show: true, alignWithLabel: true, lineStyle: { color: WHITE } },
+            axisLabel: { color: WHITE, fontFamily: BODY, fontSize: 10, fontWeight: 600, interval: 0, rotate: 35, margin: 10 }
+          },
+          yAxis: whiteYAxis("GAMES (UNIFIED SCALE)", { min: 0, max: yMax }),
+          series: [
+            {
+              type: "custom",
+              silent: true,
+              renderItem(params, api) {
+                const idx = api.value(0);
+                const yBefore = api.coord([idx, api.value(1)]);
+                const yAfter = api.coord([idx, api.value(2)]);
+                const topY = Math.min(yBefore[1], yAfter[1]);
+                const delta = api.value(3);
+                return {
+                  type: "group",
+                  children: [
+                    {
+                      type: "line",
+                      shape: { x1: yBefore[0], y1: yBefore[1], x2: yAfter[0], y2: yAfter[1] },
+                      style: { stroke: WHITE, lineWidth: 2.5 }
+                    },
+                    {
+                      type: "text",
+                      style: {
+                        text: delta > 0 ? `+${delta}` : `${delta}`,
+                        x: yBefore[0],
+                        y: topY - 12,
+                        fill: delta > 0 ? CRIMSON_HOT : COBALT_LIGHT,
+                        font: `700 10.5px ${MONO}`,
+                        textAlign: "center",
+                        textVerticalAlign: "bottom"
+                      }
+                    }
+                  ]
+                };
+              },
+              data: allItems.map((d, i) => [i, d.before, d.after, d.delta]),
+              z: 3
+            },
+            {
+              name: "Pre-GTA (Oct 23–Nov 18)",
+              type: "scatter",
+              symbolSize: 10,
+              itemStyle: { color: "#0d1a35", borderColor: WHITE, borderWidth: 2 },
+              data: allItems.map((d, i) => ({ value: [i, d.before], meta: d })),
+              z: 5
+            },
+            {
+              name: "Post-GTA (Nov 19–Dec 15)",
+              type: "scatter",
+              symbolSize: 11,
+              data: allItems.map((d, i) => ({
+                value: [i, d.after],
+                meta: d,
+                itemStyle: { color: d.delta >= 0 ? CRIMSON_HOT : COBALT_LIGHT, borderColor: WHITE, borderWidth: 1.5 }
+              })),
+              z: 6
+            }
+          ]
+        }, { notMerge: true });
+      }
+    }
+
+    // CHART 4: Area Plot of AI vs. Non-AI
+    let c4Share = false;
+    function renderChart4() {
+      const dates = DATA.daily.map((d) => d.date);
+      const markers = gtaMarkers(dates);
+
+      const aiVals = DATA.daily.map((d) => {
+        if (d.pending) return null;
+        if (!c4Share) return d.ai;
+        return d.total ? +((d.ai / d.total) * 100).toFixed(1) : null;
+      });
+      const nonAiVals = DATA.daily.map((d) => {
+        if (d.pending) return null;
+        if (!c4Share) return d.nonAi;
+        return d.total ? +((d.nonAi / d.total) * 100).toFixed(1) : null;
+      });
+
+      charts.aiArea.setOption({
+        animationDuration: 550,
+        tooltip: {
+          ...tooltipTheme,
+          trigger: "axis",
+          axisPointer: { type: "line", lineStyle: { color: WHITE, width: 1.2 } },
+          formatter(params) {
+            const d = DATA.daily[params[0].dataIndex];
+            if (d.pending) return `<b>${fmtDateShort(d.date)}, 2026</b><br/>Pending`;
+            const aiPct = d.total ? ((d.ai / d.total) * 100).toFixed(1) : "0.0";
+            const orgPct = d.total ? ((d.nonAi / d.total) * 100).toFixed(1) : "0.0";
+            return [
+              `<b style="font-family:${MONO}">${d.date}</b>`,
+              `AI-Disclosed: <b style="color:${CRIMSON_HOT}">${d.ai}</b> (${aiPct}%)`,
+              `No AI Disclosure: <b style="color:${COBALT_LIGHT}">${d.nonAi}</b> (${orgPct}%)`,
+              `Total: <b>${d.total}</b>`
+            ].join("<br/>");
+          }
+        },
+        legend: {
+          top: 0,
+          right: 6,
+          itemGap: 20,
+          textStyle: { color: WHITE, fontFamily: MONO, fontSize: 11 }
+        },
+        grid: { left: 56, right: 20, top: 44, bottom: 38 },
+        xAxis: { ...whiteXAxis(dates), boundaryGap: false },
+        yAxis: whiteYAxis(c4Share ? "% SHARE" : "GAMES / DAY", {
+          max: c4Share ? 100 : null,
+          axisLabel: {
+            color: WHITE,
+            fontFamily: MONO,
+            fontSize: 10.5,
+            fontWeight: 600,
+            formatter: (v) => (c4Share ? `${v}%` : v)
+          }
+        }),
+        series: [
+          {
+            name: "AI Disclosure",
+            type: "line",
+            stack: "total",
+            smooth: 0.18,
+            symbol: "none",
+            data: aiVals,
+            lineStyle: { color: CRIMSON_HOT, width: 2.2 },
+            itemStyle: { color: CRIMSON_HOT },
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: "rgba(255, 42, 75, 0.85)" },
+                { offset: 1, color: "rgba(180, 20, 42, 0.35)" }
+              ])
+            },
+            markLine: markers.markLine,
+            markArea: markers.markArea
+          },
+          {
+            name: "No AI Disclosure",
+            type: "line",
+            stack: "total",
+            smooth: 0.18,
+            symbol: "none",
+            data: nonAiVals,
+            lineStyle: { color: WHITE, width: 1.8 },
+            itemStyle: { color: COBALT },
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: "rgba(75, 131, 242, 0.72)" },
+                { offset: 1, color: "rgba(25, 44, 82, 0.35)" }
+              ])
+            }
+          }
+        ]
+      }, { notMerge: true });
+    }
+
+    // BONUS CHART 5: Daily 100+ Review Breakouts
+    function renderChart5() {
+      const dates = DATA.daily.map((d) => d.date);
+      const markers = gtaMarkers(dates);
+      const over100 = DATA.daily.map((d) => d.over100);
+      const over1k = DATA.daily.map((d) => d.over1k);
+
+      charts.breakouts.setOption({
+        animationDuration: 550,
+        tooltip: {
+          ...tooltipTheme,
+          trigger: "axis",
+          formatter(params) {
+            const d = DATA.daily[params[0].dataIndex];
+            if (d.pending) return `<b>${fmtDateShort(d.date)}, 2026</b><br/>Pending`;
+            return [
+              `<b style="font-family:${MONO}">${d.date}</b>`,
+              `100+ Review Games: <b style="color:${WHITE}">${d.over100}</b>`,
+              `1,000+ Review Breakouts: <b style="color:${CRIMSON_HOT}">${d.over1k}</b>`,
+              d.topGame ? `Lead Title: <b>${d.topGame.name}</b> (${d.topGame.reviews.toLocaleString()} rev)` : ""
+            ].filter(Boolean).join("<br/>");
+          }
+        },
+        legend: {
+          top: 0,
+          right: 6,
+          itemGap: 20,
+          textStyle: { color: WHITE, fontFamily: MONO, fontSize: 11 }
+        },
+        grid: { left: 54, right: 20, top: 44, bottom: 38 },
+        xAxis: whiteXAxis(dates),
+        yAxis: whiteYAxis("BREAKOUT TITLES"),
+        series: [
+          {
+            name: "100+ Reviews",
+            type: "bar",
+            barWidth: "68%",
+            data: over100,
+            itemStyle: { color: "rgba(124, 176, 255, 0.75)", borderColor: WHITE, borderWidth: 0.75 },
+            markLine: markers.markLine,
+            markArea: markers.markArea
+          },
+          {
+            name: "1,000+ Reviews",
+            type: "bar",
+            barGap: "-100%",
+            barWidth: "68%",
+            data: over1k,
+            itemStyle: { color: CRIMSON_HOT },
+            z: 4
+          }
+        ]
+      }, { notMerge: true });
+    }
+
+    function renderStandouts() {
+      const grid = document.getElementById("standouts-grid");
+      const cols = [
+        { title: "Pre-GTA Stampede (Oct 19–Nov 18)", cls: "", items: DATA.standouts.pre },
+        { title: "Braved the Blast Radius (Nov 19–29)", cls: "launch-col", items: DATA.standouts.launch },
+        { title: "December Rebound (Nov 30–Dec 15)", cls: "post-col", items: DATA.standouts.post }
+      ];
+      grid.innerHTML = cols.map((c) => `
+        <div class="standout-col ${c.cls}">
+          <h3>${c.title}</h3>
+          ${c.items.map((g) => `
+            <div class="standout-item">
+              <a class="standout-name" href="https://store.steampowered.com/app/${g.appId}/?utm_source=gamediscoverytool&utm_medium=referral&utm_campaign=blog_gta_vi" target="_blank" rel="noopener noreferrer">
+                ${g.name}${g.ai ? '<span class="ai-chip">AI</span>' : ""}
+              </a>
+              <span class="standout-meta">${fmtDateShort(g.date)} · ${g.reviews.toLocaleString()}</span>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function bindToggles() {
+      const bindPair = (aId, bId, onSelect) => {
+        const a = document.getElementById(aId);
+        const b = document.getElementById(bId);
+        a.addEventListener("click", () => {
+          a.setAttribute("aria-pressed", "true");
+          b.setAttribute("aria-pressed", "false");
+          onSelect(false);
+        });
+        b.addEventListener("click", () => {
+          a.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-pressed", "true");
+          onSelect(true);
+        });
+      };
+
+      bindPair("c1-raw", "c1-yoy", (isYoy) => { c1Mode = isYoy ? "yoy" : "raw"; renderChart1(); });
+      bindPair("c2-all", "c2-capped", (capped) => { c2Capped = capped; renderChart2(); });
+      bindPair("c3-split", "c3-unified", (unified) => { c3Split = !unified; renderChart3(); });
+      bindPair("c4-count", "c4-share", (share) => { c4Share = share; renderChart4(); });
+    }
+
+    fetch("/blog/gta-impact-data.json")
+      .then((res) => res.json())
+      .then((payload) => {
+        DATA = payload;
+        populateKpis();
+        charts.releases = echarts.init(document.getElementById("chart-releases"));
+        charts.reviews = echarts.init(document.getElementById("chart-reviews"));
+        charts.dumbbell = echarts.init(document.getElementById("chart-dumbbell"));
+        charts.aiArea = echarts.init(document.getElementById("chart-ai-area"));
+        charts.breakouts = echarts.init(document.getElementById("chart-breakouts"));
+
+        renderChart1();
+        renderChart2();
+        renderChart3();
+        renderChart4();
+        renderChart5();
+        renderStandouts();
+        bindToggles();
+      })
+      .catch((err) => {
+        console.error("Failed to load GTA impact dataset:", err);
+      });
+
+    window.addEventListener("resize", () => {
+      Object.values(charts).forEach((c) => c && c.resize());
+    });
+  </script>
+</body>
+</html>

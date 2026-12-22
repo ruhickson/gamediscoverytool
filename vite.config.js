@@ -4,17 +4,17 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   plugins: [vue()],
   server: {
-    port: 3000,
-    open: true,
+    port: 5173,
+    open: false,
     proxy: {
       '/api/games-index.json': {
-        target: 'http://localhost:3000',
+        target: 'http://localhost:5173',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => '/games-index.json'
       },
       '/api/tags-index.json': {
-        target: 'http://localhost:3000',
+        target: 'http://localhost:5173',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => '/tags-index.json'

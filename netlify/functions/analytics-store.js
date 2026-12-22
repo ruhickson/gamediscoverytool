@@ -2,7 +2,9 @@ const PRODUCTS = new Set(['site', 'find_a_game', 'diiig', 'recommender'])
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const EVENT_RE = /^[a-z][a-z0-9_]{0,63}$/
 const BLOCKED_KEYS = new Set([
-  'password', 'token', 'secret', 'authorization', 'cookie', 'email'
+  'password', 'token', 'secret', 'authorization', 'cookie', 'email',
+  'steamid', 'steam_id', 'personaname', 'persona_name',
+  'profileurl', 'profile_url', 'avatar', 'ownedappids', 'owned_app_ids', 'wishlist'
 ])
 const MAX_EVENTS = 40
 const MAX_STRING = 2000

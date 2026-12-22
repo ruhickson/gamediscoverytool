@@ -151,3 +151,6 @@ Thumbs.db
 .Trashes
 ehthumbs.db
 Desktop.ini
+
+# Local Netlify folder
+.netlify

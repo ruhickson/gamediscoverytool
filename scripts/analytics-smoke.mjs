@@ -43,7 +43,9 @@ const findSearch = {
   includeAdultGames: false,
   limit: 100,
   orderBy: 'reviews',
-  password: 'must-not-be-stored'
+  password: 'must-not-be-stored',
+  steamId: '76561198000000001',
+  personaName: 'SecretPlayer'
 }
 
 const diiigSearch = {
@@ -158,6 +160,7 @@ assert(find.properties.reviewScore === 'Very Positive', 'Find a Game review scor
 assert(find.properties.minDate === '2023-01-01' && find.properties.maxDate === '2023-12-31', 'Find a Game dates were dropped')
 assert(find.properties.excludeTags[0] === 'Early Access', 'Find a Game exclusions were dropped')
 assert(find.properties.password == null, 'a blocked field was stored')
+assert(find.properties.steamId == null && find.properties.personaName == null, 'Steam PII fields were not stripped')
 assert(dig.properties.tags.join(',') === 'First-Person,Atmospheric,Singleplayer', 'DIIIG tags were dropped')
 assert(dig.properties.scoreLabel === 'Positive', 'DIIIG score was dropped')
 assert(dig.properties.minReviews === 11, 'DIIIG review floor was dropped')

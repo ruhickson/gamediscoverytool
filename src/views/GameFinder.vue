@@ -360,9 +360,20 @@
 
     <!-- Search Results Card -->
     <div class="card">
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <h5 class="mb-0"><i class="fas fa-list"></i> Search Results</h5>
-        <div v-if="games.length > 0 && !isLoading" class="d-flex gap-2">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h5 class="mb-0"><i class="fas fa-list"></i> Search Results ({{ visibleGames.length }})</h5>
+        <div v-if="games.length > 0 && !isLoading" class="d-flex flex-wrap align-items-center gap-2">
+          <div v-if="steamState.authenticated && !steamState.libraryPrivate && steamState.totalCount > 0" class="form-check form-switch mb-0 me-2">
+            <input
+              id="finderHideOwned"
+              v-model="hideOwnedGames"
+              class="form-check-input"
+              type="checkbox"
+            >
+            <label class="form-check-label small text-light" for="finderHideOwned">
+              Hide owned ({{ ownedInResultsCount }})
+            </label>
+          </div>
           <button 
             class="btn btn-outline-light btn-sm" 
             @click="copyCurrentUrl"
@@ -433,7 +444,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="game in games" :key="game.appId">
+              <tr v-for="game in visibleGames" :key="game.appId">
                 <td>
                   <a 
                     :href="getSteamStoreUrl(game.appId, { surface: 'finder' })" 
@@ -443,6 +454,7 @@
                   >
                     {{ game.name }}
                   </a>
+                  <span v-if="ownsGame(game.appId)" class="badge bg-success ms-2" title="In your Steam library">Owned</span>
                 </td>
                 <td>
                   <a 
@@ -483,6 +495,10 @@
               </tr>
             </tbody>
           </table>
+          <p class="small text-muted mb-0 mt-2">
+            <i class="fas fa-handshake me-1"></i>
+            Some store links include partner referral tags or Steamworks attribution (<code>utm_source=gamediscoverytool</code>) at no extra cost to you — deals are always ranked strictly by lowest price first.
+          </p>
         </div>
       </div>
     </div>
@@ -498,6 +514,7 @@ import { track } from '../services/analytics'
 // Steam price hidden
 import { getItadUrl } from '../services/itadService'
 import { getSteamStoreUrl } from '../services/outboundLinks'
+import { steamState, ownsGame } from '../services/steamAuth'
 import axios from 'axios'
 
 export default {
@@ -528,6 +545,11 @@ export default {
       const hoursValue = ref(null)
       const aiDeclaration = ref('any')
       const games = ref([])
+      const hideOwnedGames = ref(false)
+      const visibleGames = computed(() => (
+        hideOwnedGames.value ? games.value.filter((g) => !ownsGame(g.appId)) : games.value
+      ))
+      const ownedInResultsCount = computed(() => games.value.filter((g) => ownsGame(g.appId)).length)
       const isLoading = ref(false)
       const resultsLoading = ref(true)
       const error = ref('')
@@ -1004,7 +1026,7 @@ export default {
     }
 
     const shareGame = (game) => {
-      const gameLink = `https://store.steampowered.com/app/${game.appId}`
+      const gameLink = getSteamStoreUrl(game.appId, { surface: 'finder_share' })
       const shareText = `I found ${game.name} (${gameLink}) using https://gamediscoverytool.com`
       
       navigator.clipboard.writeText(shareText).then(() => {
@@ -1373,6 +1395,11 @@ export default {
       aiDeclaration,
       updateQuickDates,
       games,
+      visibleGames,
+      hideOwnedGames,
+      ownedInResultsCount,
+      steamState,
+      ownsGame,
       isLoading,
       resultsLoading,
       error,

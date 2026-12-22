@@ -1,5 +1,11 @@
 const POSTS = [
   {
+    slug: '2026-12-16-the-gta-vi-blast-radius-on-steam',
+    publishedAt: '2026-12-16',
+    draft: false,
+    file: '/blog/2026-12-16-the-gta-vi-blast-radius-on-steam.html'
+  },
+  {
     slug: '2026-11-05-itch-io-and-the-ai-problem',
     publishedAt: '2026-11-05',
     draft: false,

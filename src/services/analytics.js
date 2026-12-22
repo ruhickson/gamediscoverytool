@@ -1,5 +1,5 @@
-const USER_KEY = 'gdt_analytics_user'
-const SESSION_KEY = 'gdt_analytics_session'
+const LEGACY_USER_KEY = 'gdt_analytics_user'
+const LEGACY_SESSION_KEY = 'gdt_analytics_session'
 const SESSION_IDLE_MS = 30 * 60 * 1000
 const ENDPOINT = '/.netlify/functions/analytics'
 const FLUSH_MS = 1500
@@ -10,6 +10,9 @@ let timer = 0
 let flushing = false
 let installed = false
 let nextDelay = FLUSH_MS
+let memoryUserId = ''
+let memorySession = null
+let storageCleaned = false
 
 export function productForPath(path) {
   const value = String(path || '')
@@ -28,31 +31,31 @@ function uuid() {
   })
 }
 
+function purgeLegacyAnalyticsStorage() {
+  if (storageCleaned || typeof window === 'undefined') return
+  storageCleaned = true
+  try { window.localStorage.removeItem(LEGACY_USER_KEY) } catch { /* ignore */ }
+  try { window.sessionStorage.removeItem(LEGACY_SESSION_KEY) } catch { /* ignore */ }
+}
+
+// Cookieless, volatile in-memory identity only (zero localStorage / sessionStorage / tracking cookies).
 function readIdentity() {
-  let userId = localStorage.getItem(USER_KEY)
-  if (!userId) {
-    userId = uuid()
-    localStorage.setItem(USER_KEY, userId)
-  }
-  let session = null
-  try {
-    session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null')
-  } catch {
-    session = null
+  purgeLegacyAnalyticsStorage()
+  if (!memoryUserId) {
+    memoryUserId = uuid()
   }
   const now = Date.now()
-  if (!session?.id || now - Number(session.lastSeen || 0) > SESSION_IDLE_MS) {
-    session = {
+  if (!memorySession?.id || now - Number(memorySession.lastSeen || 0) > SESSION_IDLE_MS) {
+    memorySession = {
       id: uuid(),
       startedAt: new Date().toISOString(),
       lastSeen: now,
-      landingPath: `${location.pathname}${location.search}`,
+      landingPath: sanitizedPath(location.pathname, location.search),
       referrer: document.referrer || ''
     }
   }
-  session.lastSeen = now
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(session))
-  return { userId, session }
+  memorySession.lastSeen = now
+  return { userId: memoryUserId, session: memorySession }
 }
 
 function payload(events) {
@@ -110,9 +113,22 @@ async function flush(useBeacon) {
   }
 }
 
+function sanitizedPath(pathname = location.pathname, search = location.search) {
+  if (!search) return pathname
+  try {
+    const params = new URLSearchParams(search)
+    params.delete('steam')
+    params.delete('steam_error')
+    const qs = params.toString()
+    return qs ? `${pathname}?${qs}` : pathname
+  } catch {
+    return pathname
+  }
+}
+
 export function track(eventName, properties = {}, product) {
   if (typeof window === 'undefined') return
-  const path = `${location.pathname}${location.search}`
+  const path = sanitizedPath(location.pathname, location.search)
   queue.push({
     occurredAt: new Date().toISOString(),
     product: product || productForPath(location.pathname),
@@ -212,6 +228,17 @@ function nearbyGameName(el) {
   return (nameLink.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 120)
 }
 
+function isSteamCommunityHref(href) {
+  if (!href) return false
+  try {
+    const url = new URL(href, typeof location !== 'undefined' ? location.origin : 'https://gamediscoverytool.com')
+    const host = url.hostname.replace(/^www\./, '')
+    return host === 'steamcommunity.com' || host.endsWith('.steamcommunity.com')
+  } catch {
+    return false
+  }
+}
+
 function onClick(event) {
   const el = event.target?.closest?.(
     'a, button, [role="tab"], [role="button"], summary, label, select, input, textarea, .sortable'
@@ -219,6 +246,21 @@ function onClick(event) {
   if (!el || el.closest('canvas')) return
   const href = el.tagName === 'A' ? el.getAttribute('href') || '' : ''
   const details = linkDetails(href)
+
+  // Redact personal Steam profile links and items inside personal owned/wishlist tables
+  // so usage counts are captured without recording Steam usernames, IDs, or personal game lists.
+  const privateEl = el.closest('[data-analytics-private]')
+  if (privateEl || isSteamCommunityHref(href)) {
+    const scope = privateEl?.getAttribute('data-analytics-private') || 'steam_community'
+    track('click', {
+      tag: el.tagName.toLowerCase(),
+      surface: scope,
+      destination: details.destination || '',
+      privateRedacted: true
+    })
+    return
+  }
+
   const text = clickText(el).replace(/\s+/g, ' ').trim().slice(0, 120)
   const isGameOutbound = ['steam', 'itad', 'affiliate', 'storefront'].includes(details.destination)
   const gameName = isGameOutbound
@@ -243,10 +285,13 @@ export function installAnalytics(router) {
   installed = true
   document.addEventListener('click', onClick, true)
   router.afterEach((to) => {
+    const cleanQuery = { ...to.query }
+    delete cleanQuery.steam
+    delete cleanQuery.steam_error
     const properties = {
       name: String(to.name || ''),
       path: to.path,
-      query: { ...to.query }
+      query: cleanQuery
     }
     if (to.path === '/blog' || to.path.startsWith('/blog/')) {
       properties.destination = 'blog'

@@ -11,12 +11,28 @@ import Newsletter from '../views/Newsletter.vue'
 import YouTube from '../views/YouTube.vue'
 import Podcast from '../views/Podcast.vue'
 import DigGame from '../views/DigGame.vue'
+import StudioLab from '../views/StudioLab.vue'
+import SteamLibrary from '../views/SteamLibrary.vue'
 
 const routes = [
   {
     path: '/',
     name: 'Home',
     component: Home
+  },
+  {
+    path: '/library',
+    name: 'SteamLibrary',
+    component: SteamLibrary
+  },
+  {
+    path: '/studio',
+    name: 'StudioLab',
+    component: StudioLab
+  },
+  {
+    path: '/pro',
+    redirect: '/studio'
   },
   {
     path: '/trends',

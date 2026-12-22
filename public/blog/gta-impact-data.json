@@ -1,0 +1,1373 @@
+{
+  "generatedAt": "2026-12-16",
+  "windowStart": "2026-10-19",
+  "windowEnd": "2026-12-15",
+  "lastDataDate": "2026-12-15",
+  "gtaLaunchDate": "2026-11-19",
+  "totalDays": 58,
+  "tagRowCount": 155144,
+  "kpis": {
+    "totalGames": 9007,
+    "preGames": 5259,
+    "postGames": 3748,
+    "preDays": 31,
+    "postDays": 27,
+    "prePerDay": 169.6,
+    "postPerDay": 138.8,
+    "y2025PrePerDay": 71.2,
+    "y2025PostPerDay": 64.1,
+    "preReviews": 268752,
+    "postReviews": 113224,
+    "preReviewsPerDay": 8669,
+    "postReviewsPerDay": 4193,
+    "launchWindowGames": 1280,
+    "launchWindowPerDay": 116.4,
+    "launchWindowReviews": 33024,
+    "launchWindowReviewsPerDay": 3002,
+    "preAiShare": 54.1,
+    "postAiShare": 58.6,
+    "peakReleaseDay": {
+      "date": "2026-11-05",
+      "count": 330
+    },
+    "peakReviewDay": {
+      "date": "2026-11-04",
+      "reviews": 68521,
+      "topGame": "ROB RUN"
+    },
+    "postPeakReviewDay": {
+      "date": "2026-12-03",
+      "reviews": 17913,
+      "topGame": "Warhammer 40,000: Dawn of War IV"
+    },
+    "preEqCount": 4889,
+    "postEqCount": 3748
+  },
+  "daily": [
+    {
+      "date": "2026-10-19",
+      "total": 68,
+      "ai": 39,
+      "nonAi": 29,
+      "reviews": 1352,
+      "aiReviews": 361,
+      "nonAiReviews": 991,
+      "over100": 3,
+      "over1k": 0,
+      "y2025": 15,
+      "topGame": {
+        "name": "Stella Sora",
+        "appId": 4813850,
+        "reviews": 406,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "total": 79,
+      "ai": 44,
+      "nonAi": 35,
+      "reviews": 2728,
+      "aiReviews": 193,
+      "nonAiReviews": 2535,
+      "over100": 4,
+      "over1k": 1,
+      "y2025": 77,
+      "topGame": {
+        "name": "Cucina Stellata",
+        "appId": 3976340,
+        "reviews": 1590,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "total": 97,
+      "ai": 45,
+      "nonAi": 52,
+      "reviews": 3189,
+      "aiReviews": 591,
+      "nonAiReviews": 2598,
+      "over100": 5,
+      "over1k": 1,
+      "y2025": 88,
+      "topGame": {
+        "name": "Escape from Playtime",
+        "appId": 2087540,
+        "reviews": 1345,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "total": 126,
+      "ai": 63,
+      "nonAi": 63,
+      "reviews": 10093,
+      "aiReviews": 3610,
+      "nonAiReviews": 6483,
+      "over100": 13,
+      "over1k": 3,
+      "y2025": 109,
+      "topGame": {
+        "name": "FINAL FANTASY RESONANCE",
+        "appId": 3259780,
+        "reviews": 3694,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "total": 132,
+      "ai": 86,
+      "nonAi": 46,
+      "reviews": 9284,
+      "aiReviews": 7253,
+      "nonAiReviews": 2031,
+      "over100": 5,
+      "over1k": 2,
+      "y2025": 143,
+      "topGame": {
+        "name": "Moon Sweepers",
+        "appId": 5335510,
+        "reviews": 5261,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-10-24",
+      "total": 43,
+      "ai": 25,
+      "nonAi": 18,
+      "reviews": 125,
+      "aiReviews": 42,
+      "nonAiReviews": 83,
+      "over100": 0,
+      "over1k": 0,
+      "y2025": 139,
+      "topGame": {
+        "name": "Ad Nauseam - The Wrong Side",
+        "appId": 3330380,
+        "reviews": 47,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-25",
+      "total": 67,
+      "ai": 39,
+      "nonAi": 28,
+      "reviews": 587,
+      "aiReviews": 482,
+      "nonAiReviews": 105,
+      "over100": 1,
+      "over1k": 0,
+      "y2025": 18,
+      "topGame": {
+        "name": "Task Bar Cube",
+        "appId": 5084200,
+        "reviews": 344,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "total": 208,
+      "ai": 104,
+      "nonAi": 104,
+      "reviews": 6412,
+      "aiReviews": 1259,
+      "nonAiReviews": 5153,
+      "over100": 11,
+      "over1k": 1,
+      "y2025": 26,
+      "topGame": {
+        "name": "CRACK",
+        "appId": 4312190,
+        "reviews": 1693,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-27",
+      "total": 247,
+      "ai": 130,
+      "nonAi": 117,
+      "reviews": 4862,
+      "aiReviews": 1306,
+      "nonAiReviews": 3556,
+      "over100": 9,
+      "over1k": 1,
+      "y2025": 102,
+      "topGame": {
+        "name": "Selkie's Salvage&Co.",
+        "appId": 4984870,
+        "reviews": 1198,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "total": 203,
+      "ai": 121,
+      "nonAi": 82,
+      "reviews": 23166,
+      "aiReviews": 2305,
+      "nonAiReviews": 20861,
+      "over100": 11,
+      "over1k": 2,
+      "y2025": 75,
+      "topGame": {
+        "name": "Phantom Blade Zero",
+        "appId": 4115450,
+        "reviews": 11923,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "total": 268,
+      "ai": 135,
+      "nonAi": 133,
+      "reviews": 6704,
+      "aiReviews": 863,
+      "nonAiReviews": 5841,
+      "over100": 13,
+      "over1k": 2,
+      "y2025": 63,
+      "topGame": {
+        "name": "Terrible Lizards",
+        "appId": 2920220,
+        "reviews": 1456,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "total": 141,
+      "ai": 72,
+      "nonAi": 69,
+      "reviews": 3682,
+      "aiReviews": 1151,
+      "nonAiReviews": 2531,
+      "over100": 8,
+      "over1k": 1,
+      "y2025": 86,
+      "topGame": {
+        "name": "Rip It! Card Collector",
+        "appId": 5088440,
+        "reviews": 1193,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "total": 93,
+      "ai": 41,
+      "nonAi": 52,
+      "reviews": 6692,
+      "aiReviews": 191,
+      "nonAiReviews": 6501,
+      "over100": 1,
+      "over1k": 1,
+      "y2025": 126,
+      "topGame": {
+        "name": "Queen's Domain",
+        "appId": 1799840,
+        "reviews": 6322,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "total": 98,
+      "ai": 62,
+      "nonAi": 36,
+      "reviews": 1924,
+      "aiReviews": 793,
+      "nonAiReviews": 1131,
+      "over100": 3,
+      "over1k": 0,
+      "y2025": 15,
+      "topGame": {
+        "name": "Message From Aliens",
+        "appId": 1858720,
+        "reviews": 752,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "total": 241,
+      "ai": 110,
+      "nonAi": 131,
+      "reviews": 3520,
+      "aiReviews": 654,
+      "nonAiReviews": 2866,
+      "over100": 6,
+      "over1k": 0,
+      "y2025": 28,
+      "topGame": {
+        "name": "Legend of Defenders",
+        "appId": 4740930,
+        "reviews": 783,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "total": 221,
+      "ai": 133,
+      "nonAi": 88,
+      "reviews": 9410,
+      "aiReviews": 1292,
+      "nonAiReviews": 8118,
+      "over100": 11,
+      "over1k": 4,
+      "y2025": 67,
+      "topGame": {
+        "name": "Godzilla: Destroy All Monsters Melee Remastered",
+        "appId": 4251460,
+        "reviews": 2003,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "total": 208,
+      "ai": 106,
+      "nonAi": 102,
+      "reviews": 68521,
+      "aiReviews": 62638,
+      "nonAiReviews": 5883,
+      "over100": 10,
+      "over1k": 3,
+      "y2025": 92,
+      "topGame": {
+        "name": "ROB RUN",
+        "appId": 4262460,
+        "reviews": 61644,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "total": 330,
+      "ai": 171,
+      "nonAi": 159,
+      "reviews": 9446,
+      "aiReviews": 3158,
+      "nonAiReviews": 6288,
+      "over100": 19,
+      "over1k": 2,
+      "y2025": 84,
+      "topGame": {
+        "name": "Road Rash™: 30th Anniversary Edition",
+        "appId": 2448570,
+        "reviews": 1166,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "total": 225,
+      "ai": 127,
+      "nonAi": 98,
+      "reviews": 5113,
+      "aiReviews": 2047,
+      "nonAiReviews": 3066,
+      "over100": 11,
+      "over1k": 1,
+      "y2025": 115,
+      "topGame": {
+        "name": "Find The Needle",
+        "appId": 5160800,
+        "reviews": 1319,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "total": 61,
+      "ai": 30,
+      "nonAi": 31,
+      "reviews": 414,
+      "aiReviews": 129,
+      "nonAiReviews": 285,
+      "over100": 0,
+      "over1k": 0,
+      "y2025": 100,
+      "topGame": {
+        "name": "Mosaique Neko Waifus 6",
+        "appId": 4873800,
+        "reviews": 87,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "total": 52,
+      "ai": 30,
+      "nonAi": 22,
+      "reviews": 625,
+      "aiReviews": 528,
+      "nonAiReviews": 97,
+      "over100": 1,
+      "over1k": 0,
+      "y2025": 28,
+      "topGame": {
+        "name": "Brick Buddies",
+        "appId": 4901540,
+        "reviews": 414,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "total": 197,
+      "ai": 92,
+      "nonAi": 105,
+      "reviews": 15920,
+      "aiReviews": 678,
+      "nonAiReviews": 15242,
+      "over100": 10,
+      "over1k": 2,
+      "y2025": 32,
+      "topGame": {
+        "name": "Casualties: Unknown",
+        "appId": 4576490,
+        "reviews": 6641,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "total": 264,
+      "ai": 135,
+      "nonAi": 129,
+      "reviews": 16371,
+      "aiReviews": 1967,
+      "nonAiReviews": 14404,
+      "over100": 19,
+      "over1k": 3,
+      "y2025": 89,
+      "topGame": {
+        "name": "Warhammer Survivors",
+        "appId": 3669620,
+        "reviews": 3985,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "total": 228,
+      "ai": 111,
+      "nonAi": 117,
+      "reviews": 10393,
+      "aiReviews": 3525,
+      "nonAiReviews": 6868,
+      "over100": 13,
+      "over1k": 4,
+      "y2025": 90,
+      "topGame": {
+        "name": "DPS: Desktop Pension Squad",
+        "appId": 5135440,
+        "reviews": 1997,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "total": 275,
+      "ai": 151,
+      "nonAi": 124,
+      "reviews": 9165,
+      "aiReviews": 5054,
+      "nonAiReviews": 4111,
+      "over100": 18,
+      "over1k": 2,
+      "y2025": 54,
+      "topGame": {
+        "name": "One More Lawn",
+        "appId": 5378110,
+        "reviews": 1990,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "total": 264,
+      "ai": 145,
+      "nonAi": 119,
+      "reviews": 14416,
+      "aiReviews": 7244,
+      "nonAiReviews": 7172,
+      "over100": 12,
+      "over1k": 4,
+      "y2025": 66,
+      "topGame": {
+        "name": "Zombies Aren't Real",
+        "appId": 5185890,
+        "reviews": 3433,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "total": 102,
+      "ai": 68,
+      "nonAi": 34,
+      "reviews": 690,
+      "aiReviews": 558,
+      "nonAiReviews": 132,
+      "over100": 2,
+      "over1k": 0,
+      "y2025": 85,
+      "topGame": {
+        "name": "Silver Service: Tidy Up the Grand Buffet",
+        "appId": 5413320,
+        "reviews": 143,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "total": 85,
+      "ai": 52,
+      "nonAi": 33,
+      "reviews": 657,
+      "aiReviews": 428,
+      "nonAiReviews": 229,
+      "over100": 1,
+      "over1k": 0,
+      "y2025": 21,
+      "topGame": {
+        "name": "Idle King: Loot Together",
+        "appId": 5013290,
+        "reviews": 192,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "total": 262,
+      "ai": 153,
+      "nonAi": 109,
+      "reviews": 12659,
+      "aiReviews": 1182,
+      "nonAiReviews": 11477,
+      "over100": 16,
+      "over1k": 3,
+      "y2025": 22,
+      "topGame": {
+        "name": "just volleyball",
+        "appId": 5037200,
+        "reviews": 4445,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "total": 210,
+      "ai": 123,
+      "nonAi": 87,
+      "reviews": 5330,
+      "aiReviews": 1131,
+      "nonAiReviews": 4199,
+      "over100": 9,
+      "over1k": 1,
+      "y2025": 77,
+      "topGame": {
+        "name": "Milki Delivery",
+        "appId": 4259360,
+        "reviews": 1717,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "total": 164,
+      "ai": 100,
+      "nonAi": 64,
+      "reviews": 5302,
+      "aiReviews": 1037,
+      "nonAiReviews": 4265,
+      "over100": 14,
+      "over1k": 1,
+      "y2025": 75,
+      "topGame": {
+        "name": "KORRIDOR",
+        "appId": 3739580,
+        "reviews": 1087,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "total": 169,
+      "ai": 90,
+      "nonAi": 79,
+      "reviews": 2767,
+      "aiReviews": 1189,
+      "nonAiReviews": 1578,
+      "over100": 8,
+      "over1k": 0,
+      "y2025": 70,
+      "topGame": {
+        "name": "Widget Idle",
+        "appId": 4634570,
+        "reviews": 547,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "total": 158,
+      "ai": 89,
+      "nonAi": 69,
+      "reviews": 3430,
+      "aiReviews": 831,
+      "nonAiReviews": 2599,
+      "over100": 7,
+      "over1k": 1,
+      "y2025": 114,
+      "topGame": {
+        "name": "Rock Band Simulator",
+        "appId": 4697880,
+        "reviews": 1237,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-21",
+      "total": 46,
+      "ai": 28,
+      "nonAi": 18,
+      "reviews": 196,
+      "aiReviews": 111,
+      "nonAiReviews": 85,
+      "over100": 0,
+      "over1k": 0,
+      "y2025": 116,
+      "topGame": {
+        "name": "IdleBound",
+        "appId": 5010870,
+        "reviews": 40,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "total": 74,
+      "ai": 48,
+      "nonAi": 26,
+      "reviews": 549,
+      "aiReviews": 150,
+      "nonAiReviews": 399,
+      "over100": 1,
+      "over1k": 0,
+      "y2025": 15,
+      "topGame": {
+        "name": "Deeper...",
+        "appId": 5390670,
+        "reviews": 144,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "total": 126,
+      "ai": 65,
+      "nonAi": 61,
+      "reviews": 2342,
+      "aiReviews": 943,
+      "nonAiReviews": 1399,
+      "over100": 5,
+      "over1k": 0,
+      "y2025": 21,
+      "topGame": {
+        "name": "Muv-Luv Girls Garden",
+        "appId": 4789870,
+        "reviews": 405,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "total": 133,
+      "ai": 88,
+      "nonAi": 45,
+      "reviews": 9361,
+      "aiReviews": 3934,
+      "nonAiReviews": 5427,
+      "over100": 14,
+      "over1k": 2,
+      "y2025": 68,
+      "topGame": {
+        "name": "SHRED A BILLION",
+        "appId": 5472080,
+        "reviews": 3533,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "total": 143,
+      "ai": 81,
+      "nonAi": 62,
+      "reviews": 2916,
+      "aiReviews": 1297,
+      "nonAiReviews": 1619,
+      "over100": 9,
+      "over1k": 0,
+      "y2025": 52,
+      "topGame": {
+        "name": "Traymon World: Taskbar Monster RPG",
+        "appId": 5045040,
+        "reviews": 348,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "total": 174,
+      "ai": 91,
+      "nonAi": 83,
+      "reviews": 5587,
+      "aiReviews": 1275,
+      "nonAiReviews": 4312,
+      "over100": 13,
+      "over1k": 1,
+      "y2025": 57,
+      "topGame": {
+        "name": "Reshine",
+        "appId": 4253570,
+        "reviews": 1157,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "total": 161,
+      "ai": 97,
+      "nonAi": 64,
+      "reviews": 4250,
+      "aiReviews": 2373,
+      "nonAiReviews": 1877,
+      "over100": 8,
+      "over1k": 1,
+      "y2025": 108,
+      "topGame": {
+        "name": "HOOD",
+        "appId": 5165390,
+        "reviews": 1044,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "total": 36,
+      "ai": 27,
+      "nonAi": 9,
+      "reviews": 197,
+      "aiReviews": 180,
+      "nonAiReviews": 17,
+      "over100": 0,
+      "over1k": 0,
+      "y2025": 110,
+      "topGame": {
+        "name": "GridController",
+        "appId": 3463440,
+        "reviews": 63,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "total": 60,
+      "ai": 39,
+      "nonAi": 21,
+      "reviews": 1429,
+      "aiReviews": 371,
+      "nonAiReviews": 1058,
+      "over100": 4,
+      "over1k": 0,
+      "y2025": 15,
+      "topGame": {
+        "name": "Winx Club - Moonlight Quest",
+        "appId": 5189950,
+        "reviews": 524,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "total": 220,
+      "ai": 135,
+      "nonAi": 85,
+      "reviews": 2888,
+      "aiReviews": 1695,
+      "nonAiReviews": 1193,
+      "over100": 7,
+      "over1k": 0,
+      "y2025": 40,
+      "topGame": {
+        "name": "The Brave Few",
+        "appId": 4653750,
+        "reviews": 459,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "total": 249,
+      "ai": 150,
+      "nonAi": 99,
+      "reviews": 7459,
+      "aiReviews": 5697,
+      "nonAiReviews": 1762,
+      "over100": 10,
+      "over1k": 1,
+      "y2025": 87,
+      "topGame": {
+        "name": "SCRAPSCRAP",
+        "appId": 5279840,
+        "reviews": 4140,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "total": 153,
+      "ai": 69,
+      "nonAi": 84,
+      "reviews": 3156,
+      "aiReviews": 785,
+      "nonAiReviews": 2371,
+      "over100": 9,
+      "over1k": 0,
+      "y2025": 56,
+      "topGame": {
+        "name": "Apple Crumble",
+        "appId": 4110770,
+        "reviews": 349,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "total": 210,
+      "ai": 118,
+      "nonAi": 92,
+      "reviews": 17913,
+      "aiReviews": 1960,
+      "nonAiReviews": 15953,
+      "over100": 13,
+      "over1k": 4,
+      "y2025": 80,
+      "topGame": {
+        "name": "Warhammer 40,000: Dawn of War IV",
+        "appId": 2272360,
+        "reviews": 8524,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "total": 194,
+      "ai": 113,
+      "nonAi": 81,
+      "reviews": 7912,
+      "aiReviews": 6478,
+      "nonAiReviews": 1434,
+      "over100": 8,
+      "over1k": 2,
+      "y2025": 84,
+      "topGame": {
+        "name": "Dirt Town",
+        "appId": 5275590,
+        "reviews": 2589,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "total": 45,
+      "ai": 31,
+      "nonAi": 14,
+      "reviews": 634,
+      "aiReviews": 164,
+      "nonAiReviews": 470,
+      "over100": 3,
+      "over1k": 0,
+      "y2025": 81,
+      "topGame": {
+        "name": "The Regreening",
+        "appId": 3419080,
+        "reviews": 220,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "total": 52,
+      "ai": 31,
+      "nonAi": 21,
+      "reviews": 1332,
+      "aiReviews": 319,
+      "nonAiReviews": 1013,
+      "over100": 3,
+      "over1k": 0,
+      "y2025": 17,
+      "topGame": {
+        "name": "Jibbers",
+        "appId": 4314170,
+        "reviews": 756,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "total": 156,
+      "ai": 89,
+      "nonAi": 67,
+      "reviews": 3112,
+      "aiReviews": 747,
+      "nonAiReviews": 2365,
+      "over100": 5,
+      "over1k": 1,
+      "y2025": 17,
+      "topGame": {
+        "name": "Unharvest",
+        "appId": 5138990,
+        "reviews": 1241,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "total": 140,
+      "ai": 88,
+      "nonAi": 52,
+      "reviews": 14758,
+      "aiReviews": 1133,
+      "nonAiReviews": 13625,
+      "over100": 7,
+      "over1k": 1,
+      "y2025": 59,
+      "topGame": {
+        "name": "Drunken Goddess Reflux",
+        "appId": 4150720,
+        "reviews": 12320,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "total": 174,
+      "ai": 103,
+      "nonAi": 71,
+      "reviews": 6210,
+      "aiReviews": 1165,
+      "nonAiReviews": 5045,
+      "over100": 10,
+      "over1k": 1,
+      "y2025": 77,
+      "topGame": {
+        "name": "Attack on Titan 3 / A.O.T. 3",
+        "appId": 2916700,
+        "reviews": 1293,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "total": 229,
+      "ai": 125,
+      "nonAi": 104,
+      "reviews": 6266,
+      "aiReviews": 4204,
+      "nonAiReviews": 2062,
+      "over100": 12,
+      "over1k": 1,
+      "y2025": 67,
+      "topGame": {
+        "name": "10 Million Pixels",
+        "appId": 4738100,
+        "reviews": 1502,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "total": 189,
+      "ai": 117,
+      "nonAi": 72,
+      "reviews": 4096,
+      "aiReviews": 2954,
+      "nonAiReviews": 1142,
+      "over100": 12,
+      "over1k": 0,
+      "y2025": 89,
+      "topGame": {
+        "name": "天平游戏2 Inner Scales 2",
+        "appId": 5427600,
+        "reviews": 488,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "total": 58,
+      "ai": 39,
+      "nonAi": 19,
+      "reviews": 322,
+      "aiReviews": 200,
+      "nonAiReviews": 122,
+      "over100": 1,
+      "over1k": 0,
+      "y2025": 115,
+      "topGame": {
+        "name": "Borderfall",
+        "appId": 5545430,
+        "reviews": 134,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "total": 55,
+      "ai": 38,
+      "nonAi": 17,
+      "reviews": 176,
+      "aiReviews": 94,
+      "nonAiReviews": 82,
+      "over100": 0,
+      "over1k": 0,
+      "y2025": 23,
+      "topGame": {
+        "name": "Doomsday tidy up",
+        "appId": 5292920,
+        "reviews": 36,
+        "ai": false
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "total": 179,
+      "ai": 107,
+      "nonAi": 72,
+      "reviews": 1690,
+      "aiReviews": 1259,
+      "nonAiReviews": 431,
+      "over100": 3,
+      "over1k": 0,
+      "y2025": 24,
+      "topGame": {
+        "name": "The Serena Villa Files",
+        "appId": 4893850,
+        "reviews": 509,
+        "ai": true
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "total": 165,
+      "ai": 99,
+      "nonAi": 66,
+      "reviews": 2276,
+      "aiReviews": 1884,
+      "nonAiReviews": 392,
+      "over100": 2,
+      "over1k": 1,
+      "y2025": 68,
+      "topGame": {
+        "name": "Defilade",
+        "appId": 5246700,
+        "reviews": 1610,
+        "ai": true
+      }
+    }
+  ],
+  "tagPairs": {
+    "preStart": "2026-10-23",
+    "preWindowLabel": "10-23 – 11-18 (27d)",
+    "postWindowLabel": "11-19 – 12-15 (27d)",
+    "growing": [
+      {
+        "pair": "Online Co-Op + Simulation",
+        "before": 129,
+        "after": 178,
+        "delta": 49,
+        "beforePct": 2.64,
+        "afterPct": 4.75
+      },
+      {
+        "pair": "Cleaning + Simulation",
+        "before": 96,
+        "after": 140,
+        "delta": 44,
+        "beforePct": 1.96,
+        "afterPct": 3.74
+      },
+      {
+        "pair": "Cozy + First-Person",
+        "before": 147,
+        "after": 183,
+        "delta": 36,
+        "beforePct": 3.01,
+        "afterPct": 4.88
+      },
+      {
+        "pair": "First-Person + Job Simulator",
+        "before": 160,
+        "after": 195,
+        "delta": 35,
+        "beforePct": 3.27,
+        "afterPct": 5.2
+      },
+      {
+        "pair": "Hobby Sim + Simulation",
+        "before": 95,
+        "after": 130,
+        "delta": 35,
+        "beforePct": 1.94,
+        "afterPct": 3.47
+      },
+      {
+        "pair": "Cleaning + First-Person",
+        "before": 79,
+        "after": 111,
+        "delta": 32,
+        "beforePct": 1.62,
+        "afterPct": 2.96
+      },
+      {
+        "pair": "Co-op + Simulation",
+        "before": 143,
+        "after": 174,
+        "delta": 31,
+        "beforePct": 2.92,
+        "afterPct": 4.64
+      },
+      {
+        "pair": "Cleaning + Relaxing",
+        "before": 98,
+        "after": 129,
+        "delta": 31,
+        "beforePct": 2,
+        "afterPct": 3.44
+      },
+      {
+        "pair": "Cozy + Online Co-Op",
+        "before": 52,
+        "after": 83,
+        "delta": 31,
+        "beforePct": 1.06,
+        "afterPct": 2.21
+      },
+      {
+        "pair": "Cute + Online Co-Op",
+        "before": 89,
+        "after": 118,
+        "delta": 29,
+        "beforePct": 1.82,
+        "afterPct": 3.15
+      }
+    ],
+    "waning": [
+      {
+        "pair": "Roguelike + Roguelite",
+        "before": 439,
+        "after": 249,
+        "delta": -190,
+        "beforePct": 8.98,
+        "afterPct": 6.64
+      },
+      {
+        "pair": "Simulation + Strategy",
+        "before": 569,
+        "after": 400,
+        "delta": -169,
+        "beforePct": 11.64,
+        "afterPct": 10.67
+      },
+      {
+        "pair": "Roguelike + Strategy",
+        "before": 373,
+        "after": 212,
+        "delta": -161,
+        "beforePct": 7.63,
+        "afterPct": 5.66
+      },
+      {
+        "pair": "Atmospheric + Dark",
+        "before": 329,
+        "after": 176,
+        "delta": -153,
+        "beforePct": 6.73,
+        "afterPct": 4.7
+      },
+      {
+        "pair": "Roguelite + Strategy",
+        "before": 402,
+        "after": 250,
+        "delta": -152,
+        "beforePct": 8.22,
+        "afterPct": 6.67
+      }
+    ]
+  },
+  "standouts": {
+    "pre": [
+      {
+        "appId": 4262460,
+        "name": "ROB RUN",
+        "date": "2026-11-04",
+        "reviews": 61644,
+        "ai": true,
+        "score": "Mixed"
+      },
+      {
+        "appId": 4115450,
+        "name": "Phantom Blade Zero",
+        "date": "2026-10-28",
+        "reviews": 11923,
+        "ai": false,
+        "score": "Very Positive"
+      },
+      {
+        "appId": 4576490,
+        "name": "Casualties: Unknown",
+        "date": "2026-11-09",
+        "reviews": 6641,
+        "ai": false,
+        "score": "Overwhelmingly Positive"
+      },
+      {
+        "appId": 1799840,
+        "name": "Queen's Domain",
+        "date": "2026-10-31",
+        "reviews": 6322,
+        "ai": false,
+        "score": "Overwhelmingly Positive"
+      },
+      {
+        "appId": 4348910,
+        "name": "Probably Stolen - Cyberpunk Shopkeeper Sim",
+        "date": "2026-10-28",
+        "reviews": 6148,
+        "ai": false,
+        "score": "Overwhelmingly Positive"
+      },
+      {
+        "appId": 5335510,
+        "name": "Moon Sweepers",
+        "date": "2026-10-23",
+        "reviews": 5261,
+        "ai": true,
+        "score": "Mostly Positive"
+      }
+    ],
+    "launch": [
+      {
+        "appId": 5472080,
+        "name": "SHRED A BILLION",
+        "date": "2026-11-24",
+        "reviews": 3533,
+        "ai": false,
+        "score": "Overwhelmingly Positive"
+      },
+      {
+        "appId": 5527800,
+        "name": "No Asteroids",
+        "date": "2026-11-24",
+        "reviews": 2459,
+        "ai": true,
+        "score": "Very Positive"
+      },
+      {
+        "appId": 4697880,
+        "name": "Rock Band Simulator",
+        "date": "2026-11-20",
+        "reviews": 1237,
+        "ai": false,
+        "score": "Overwhelmingly Positive"
+      },
+      {
+        "appId": 4253570,
+        "name": "Reshine",
+        "date": "2026-11-26",
+        "reviews": 1157,
+        "ai": false,
+        "score": "Overwhelmingly Positive"
+      },
+      {
+        "appId": 5165390,
+        "name": "HOOD",
+        "date": "2026-11-27",
+        "reviews": 1044,
+        "ai": true,
+        "score": "Very Positive"
+      },
+      {
+        "appId": 3333850,
+        "name": "Arkheron",
+        "date": "2026-11-27",
+        "reviews": 688,
+        "ai": true,
+        "score": "Very Positive"
+      }
+    ],
+    "post": [
+      {
+        "appId": 4150720,
+        "name": "Drunken Goddess Reflux",
+        "date": "2026-12-08",
+        "reviews": 12320,
+        "ai": false,
+        "score": "Overwhelmingly Positive"
+      },
+      {
+        "appId": 2272360,
+        "name": "Warhammer 40,000: Dawn of War IV",
+        "date": "2026-12-03",
+        "reviews": 8524,
+        "ai": false,
+        "score": "Mostly Positive"
+      },
+      {
+        "appId": 5279840,
+        "name": "SCRAPSCRAP",
+        "date": "2026-12-01",
+        "reviews": 4140,
+        "ai": true,
+        "score": "Overwhelmingly Positive"
+      },
+      {
+        "appId": 5275590,
+        "name": "Dirt Town",
+        "date": "2026-12-04",
+        "reviews": 2589,
+        "ai": true,
+        "score": "Overwhelmingly Positive"
+      },
+      {
+        "appId": 5427110,
+        "name": "Lost Bitcoin",
+        "date": "2026-12-04",
+        "reviews": 1885,
+        "ai": true,
+        "score": "Very Positive"
+      },
+      {
+        "appId": 4084710,
+        "name": "Rayman Legends Retold",
+        "date": "2026-12-03",
+        "reviews": 1706,
+        "ai": false,
+        "score": "Very Positive"
+      }
+    ]
+  }
+}

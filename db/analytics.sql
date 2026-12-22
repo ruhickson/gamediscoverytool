@@ -191,7 +191,11 @@ BEGIN
       SELECT COALESCE(jsonb_object_agg(key, value), '{}'::jsonb)
         INTO props
       FROM jsonb_each(props)
-      WHERE lower(key) NOT IN ('password', 'token', 'secret', 'authorization', 'cookie', 'email');
+      WHERE lower(key) NOT IN (
+        'password', 'token', 'secret', 'authorization', 'cookie', 'email',
+        'steamid', 'steam_id', 'personaname', 'persona_name',
+        'profileurl', 'profile_url', 'avatar', 'ownedappids', 'owned_app_ids', 'wishlist'
+      );
     END IF;
 
     occurred_at := seen_at;
@@ -245,3 +249,14 @@ REVOKE ALL ON TABLE analytics_events FROM PUBLIC, anon, authenticated;
 -- WHERE product = 'recommender' AND event_name = 'recommender_search'
 -- GROUP BY 1, 2
 -- ORDER BY searches DESC;
+
+-- Aggregate Steam Library benchmarks (anonymous, zero Steam IDs or per-game lists).
+-- SELECT count(*) AS libraries_loaded,
+--        round(avg((properties->>'ownedGamesCount')::numeric), 1) AS avg_owned_games,
+--        round(avg((properties->>'unplayedPct')::numeric), 1) AS avg_unplayed_pct,
+--        round(avg((properties->>'totalHours')::numeric), 1) AS avg_total_hours,
+--        round(avg((properties->>'demosPlayedCount')::numeric), 1) AS avg_demos_played
+-- FROM analytics_events
+-- WHERE product = 'site'
+--   AND event_name = 'steam_library_summary'
+--   AND COALESCE((properties->>'libraryPrivate')::boolean, false) = false;

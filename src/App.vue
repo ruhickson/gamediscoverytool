@@ -20,7 +20,48 @@
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="d-flex ms-auto">
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <template v-if="steamState.authenticated">
+            <router-link
+              to="/library"
+              data-analytics-private="steam_profile"
+              class="btn btn-outline-light btn-sm d-flex align-items-center gap-2 steam-nav-pill"
+              title="View your connected Steam library (in-memory only)"
+            >
+              <img
+                v-if="steamState.user?.avatar"
+                :src="steamState.user.avatar"
+                alt=""
+                class="steam-nav-avatar rounded-circle"
+              >
+              <i v-else class="fab fa-steam"></i>
+              <span class="d-none d-sm-inline">{{ steamState.user?.personaName }}</span>
+              <span v-if="!steamState.libraryPrivate && steamState.totalCount > 0" class="badge bg-warning text-dark">
+                {{ steamState.totalCount }}
+              </span>
+            </router-link>
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm"
+              @click="signOutSteam"
+              title="Sign out and clear your Steam library data from browser memory"
+            >
+              <i class="fas fa-sign-out-alt"></i>
+              <span class="d-none d-md-inline ms-1">Sign Out</span>
+            </button>
+          </template>
+          <button
+            v-else
+            type="button"
+            class="btn btn-outline-light btn-sm steam-nav-btn"
+            @click="signInSteam"
+            title="Sign in through Steam to read your library"
+          >
+            <i class="fab fa-steam me-1"></i>
+            <span class="d-none d-sm-inline">Sign in with Steam</span>
+            <span class="d-sm-none">Steam</span>
+          </button>
+
           <button
             class="btn btn-outline-light btn-sm accessibility-btn"
             @click="toggleContrast"
@@ -147,6 +188,7 @@
 <script>
 import { computed } from 'vue'
 import ConradMascot from './components/ConradMascot.vue'
+import { steamState, initSteamSession, loginWithSteam, logoutSteam } from './services/steamAuth'
 
 export default {
   name: 'App',
@@ -155,6 +197,7 @@ export default {
   },
   data() {
     return {
+      steamState,
       isHighContrast: false,
       showMobileMenu: false,
       navSections: [
@@ -168,7 +211,8 @@ export default {
           title: 'Game Discovery',
           items: [
             { to: '/find', label: 'Find a Game for Me', icon: 'fas fa-search', names: ['GameFinder'] },
-            { to: '/diiig', label: 'DIIIG', icon: 'fas fa-person-digging', names: ['DigGame'] }
+            { to: '/diiig', label: 'DIIIG', icon: 'fas fa-person-digging', names: ['DigGame'] },
+            { to: '/library', label: 'My Steam Library', icon: 'fab fa-steam', names: ['SteamLibrary'] }
           ]
         },
         {
@@ -181,7 +225,8 @@ export default {
           title: 'Industry',
           items: [
             { to: '/trends', label: 'Trends', icon: 'fas fa-chart-area', names: ['StateOfSteam'] },
-            { to: '/trend-analysis', label: 'Analysis', icon: 'fas fa-chart-line', names: ['TrendAnalysis'] }
+            { to: '/trend-analysis', label: 'Analysis', icon: 'fas fa-chart-line', names: ['TrendAnalysis'] },
+            { to: '/studio', label: 'Studio & Pro Lab', icon: 'fas fa-compass', names: ['StudioLab'] }
           ]
         }
       ]
@@ -192,7 +237,16 @@ export default {
       isHighContrast: computed(() => this.isHighContrast)
     }
   },
+  mounted() {
+    initSteamSession()
+  },
   methods: {
+    signInSteam() {
+      loginWithSteam(this.$route?.fullPath || '/library')
+    },
+    async signOutSteam() {
+      await logoutSteam('manual_nav')
+    },
     toggleContrast() {
       this.isHighContrast = !this.isHighContrast
     },
@@ -267,6 +321,12 @@ export default {
   .mobile-nav {
     display: block !important;
   }
+}
+
+.steam-nav-avatar {
+  width: 20px;
+  height: 20px;
+  object-fit: cover;
 }
 
 .navbar-toggler-icon {
