@@ -52,6 +52,12 @@ export default {
           text: 'Find your next Steam game using powerful filters.'
         },
         {
+          to: '/library',
+          icon: 'fab fa-steam',
+          title: 'My Steam Library',
+          text: 'Analytics, unplayed gems, and personalised discovery from your Steam library.'
+        },
+        {
           to: '/diiig',
           icon: 'fas fa-person-digging',
           title: 'DIIIG',

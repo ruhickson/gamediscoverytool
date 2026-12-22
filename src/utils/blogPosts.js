@@ -2,7 +2,7 @@ const POSTS = [
   {
     slug: '2026-12-16-the-gta-vi-blast-radius-on-steam',
     publishedAt: '2026-12-16',
-    draft: false,
+    draft: true,
     file: '/blog/2026-12-16-the-gta-vi-blast-radius-on-steam.html'
   },
   {
