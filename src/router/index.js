@@ -13,6 +13,7 @@ import Podcast from '../views/Podcast.vue'
 import DigGame from '../views/DigGame.vue'
 import StudioLab from '../views/StudioLab.vue'
 import SteamLibrary from '../views/SteamLibrary.vue'
+import AdminAnalytics from '../views/AdminAnalytics.vue'
 
 const routes = [
   {
@@ -24,6 +25,11 @@ const routes = [
     path: '/library',
     name: 'SteamLibrary',
     component: SteamLibrary
+  },
+  {
+    path: '/admin/analytics',
+    name: 'AdminAnalytics',
+    component: AdminAnalytics
   },
   {
     path: '/studio',

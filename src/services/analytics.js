@@ -128,6 +128,7 @@ function sanitizedPath(pathname = location.pathname, search = location.search) {
 
 export function track(eventName, properties = {}, product) {
   if (typeof window === 'undefined') return
+  if (location.pathname.startsWith('/admin')) return
   const path = sanitizedPath(location.pathname, location.search)
   queue.push({
     occurredAt: new Date().toISOString(),
@@ -285,6 +286,7 @@ export function installAnalytics(router) {
   installed = true
   document.addEventListener('click', onClick, true)
   router.afterEach((to) => {
+    if (to.path.startsWith('/admin')) return
     const cleanQuery = { ...to.query }
     delete cleanQuery.steam
     delete cleanQuery.steam_error
